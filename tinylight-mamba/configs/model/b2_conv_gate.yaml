@@ -1,0 +1,12 @@
+# B2: YOLO26 + Conv-gate (plain conv, matched-capacity with B3)
+# Baseline kiểm tra tiêu chí (c) — đối chứng thứ 2
+# Research Plan Mục 6.2, 8
+
+model:
+  name: b2_conv_gate
+  scale: p3
+  gate_module: conv
+
+train:
+  epochs: 100
+  batch_size: 8

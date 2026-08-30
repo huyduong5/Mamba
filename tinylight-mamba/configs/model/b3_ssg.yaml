@@ -1,0 +1,16 @@
+# B3: YOLO26 + Selective-Scan Gate (Mamba-2, selective)
+# Kiến trúc chính — Research Plan Mục 6.2
+# Matched-capacity reference for B1/B2
+
+model:
+  name: b3_ssg
+  scale: p3
+  scan_strategy: row_major
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  force_non_selective: false
+
+train:
+  epochs: 100
+  batch_size: 8

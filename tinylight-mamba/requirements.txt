@@ -1,0 +1,12 @@
+torch>=2.1.0
+torchvision>=0.16.0
+causal-conv1d>=1.4.0
+mamba-ssm>=2.2.0
+ultralytics>=8.3.0
+numpy>=1.24
+opencv-python>=4.8
+pyyaml>=6.0
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pytest>=8.0

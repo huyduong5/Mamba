@@ -1,0 +1,21 @@
+name: bosch
+data_root: data/bosch
+train_split: train
+val_split: test
+image_size: 1280
+num_classes: 4
+class_names: ["off", "green", "red", "yellow"]
+class_mapping:
+  Green: 1
+  Red: 2
+  Yellow: 3
+  GreenLeft: 1
+  GreenRight: 1
+  GreenStraight: 1
+  GreenStraightLeft: 1
+  GreenStraightRight: 1
+  RedLeft: 2
+  RedRight: 2
+  RedStraight: 2
+  RedStraightLeft: 2
+  off: 0

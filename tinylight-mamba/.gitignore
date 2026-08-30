@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Model checkpoints
+*.pt
+*.pth
+checkpoints/
+
+# Logs
+*.log
+train.log
+
+# Lock files
+.lock
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results (keep config/metrics only)
+results/*/
+!results/*/config_resolved.yaml
+!results/*/metrics.json
+!results/*/status.json
+!results/*/summary.csv
+!results/*/summary.md
+
+# Data
+data/bosch/
+data/test_dataset/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb

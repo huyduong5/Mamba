@@ -1,0 +1,13 @@
+# B1: YOLO26 + Attention-gate (CBAM-style, matched-capacity with B3)
+# Baseline kiểm tra tiêu chí (c) — "cần SSM hay chỉ cần bất kỳ module context nào?"
+# Research Plan Mục 6.2, 8
+
+model:
+  name: b1_attn_gate
+  scale: p3
+  gate_module: attention
+  attention_reduction_ratio: 8
+
+train:
+  epochs: 100
+  batch_size: 8

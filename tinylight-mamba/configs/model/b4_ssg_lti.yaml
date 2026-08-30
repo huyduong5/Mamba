@@ -1,0 +1,16 @@
+# B4: YOLO26 + SSG non-selective (selectivity ablation A7)
+# Kiểm tra tiêu chí (d) — ≥50% gain biến mất khi bỏ selectivity
+# Research Plan Mục 6.2, tiêu chí (d)
+
+model:
+  name: b4_ssg_lti
+  scale: p3
+  scan_strategy: row_major
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  force_non_selective: true
+
+train:
+  epochs: 100
+  batch_size: 8

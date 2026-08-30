@@ -1,0 +1,29 @@
+# TinyLight-Mamba shared base config
+# Override with model-specific configs (e.g., configs/model/b3_ssg.yaml)
+
+seed: 0
+output_dir: null
+
+model:
+  name: ???
+  scale: null
+  scan_strategy: row_major
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  gate_init_value: -4.0
+  force_non_selective: false
+
+dataset:
+  name: bosch
+  data_root: data/bosch
+  context_transform: full
+  image_size: 1280
+
+train:
+  epochs: 100
+  batch_size: 8
+
+eval:
+  conf_threshold: 0.25
+  iou_threshold: 0.5

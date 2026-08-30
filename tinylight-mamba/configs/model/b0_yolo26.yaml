@@ -1,0 +1,10 @@
+# B0: YOLO26 baseline — no gate injection
+# Research Plan Mục 6.2: baseline chính, mốc so sánh ΔmAP
+
+model:
+  name: b0_yolo26
+  scale: null
+
+train:
+  epochs: 100
+  batch_size: 8
