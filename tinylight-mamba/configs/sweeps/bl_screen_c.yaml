@@ -1,0 +1,15 @@
+# Phase B3 screening (bl_screen_c): YOLO12n at batch 4 for both resolutions, because at
+# 1536 batch 8 it ran out of memory at ~11 GB in the probe and each shared GPU leaves
+# ~12 GB. Ultralytics accumulates to nbs=64, so only BatchNorm batch statistics differ.
+# Mamba-YOLO-T runs are external (scripts/run_mamba_yolo.sh, batch 4, 2 on OOM).
+stage: bl_screen_c
+base:
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 4
+  eval_batch: 4
+  seed: 0
+  train_min_free_mib: 9000
+runs:
+  - {name: yolo12n_1280, group: yolo12n_1280, config: configs/model/baselines/yolo12n.yaml, imgsz: 1280}
+  - {name: yolo12n_1536, group: yolo12n_1536, config: configs/model/baselines/yolo12n.yaml, imgsz: 1536}

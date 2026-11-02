@@ -1,0 +1,16 @@
+# CPU smoke of the five Ultralytics baselines on data/bosch_smoke. Not a result.
+stage: _bl_smoke
+base:
+  data_yaml: data/bosch_smoke/data.yaml
+  epochs: 1
+  batch: 2
+  eval_batch: 2
+  imgsz: 320
+  device: cpu
+  workers: 0
+runs:
+  - {name: yolov8n, config: configs/model/baselines/yolov8n.yaml}
+  - {name: yolov9t, config: configs/model/baselines/yolov9t.yaml}
+  - {name: yolov10n, config: configs/model/baselines/yolov10n.yaml}
+  - {name: yolo11n, config: configs/model/baselines/yolo11n.yaml}
+  - {name: yolo12n, config: configs/model/baselines/yolo12n.yaml}

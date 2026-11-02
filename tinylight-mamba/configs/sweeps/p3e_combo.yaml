@@ -1,0 +1,16 @@
+# Phase 3e: imgsz 1536 and close_mosaic 5 each beat B0 on their own. Keep close_mosaic 5
+# on top of imgsz 1536 only if the pair beats imgsz 1536 alone by the noise floor.
+stage: p3e_combo
+reference: imgsz1536
+reference_stage: p3b_imgsz
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  seed: 0
+  train_min_free_mib: 10500
+runs:
+  - {name: imgsz1536_cm5, set: {close_mosaic: 5}}

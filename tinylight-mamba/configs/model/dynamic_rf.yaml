@@ -1,0 +1,10 @@
+# DynamicRF-only ablation (Phase 5B) — wrap at P5 / SPPF-adjacent scale
+model:
+  name: dynamic_rf
+  scale: p5
+  gate_module: dynamic_rf
+  kernels: [5, 9, 13]
+
+train:
+  epochs: 100
+  batch_size: 8

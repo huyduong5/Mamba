@@ -1,0 +1,15 @@
+# Phase 3a (schedule): no lr0 beat the noise floor, so cos_lr is tried on the default
+# optimizer (auto -> AdamW 0.00125).
+stage: p3a_cos
+reference: b0
+reference_stage: p2_baseline
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1280
+  seed: 0
+runs:
+  - {name: cos_lr, set: {cos_lr: true}}

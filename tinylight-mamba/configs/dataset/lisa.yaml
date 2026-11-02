@@ -1,0 +1,13 @@
+name: lisa
+data_root: data/lisa
+train_split: train
+val_split: val
+image_size: 1280
+num_classes: 3
+# Locked SoT for Roboflow LISA YOLO export (Universe v3)
+class_names: ["go", "stop", "warning"]
+# A6 harmonize → Bosch-4: go→green(1), stop→red(2), warning→yellow(3)
+harmonize_to_bosch:
+  0: 1
+  1: 2
+  2: 3

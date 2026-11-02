@@ -1,0 +1,15 @@
+# B5: Shallow SSG at P2+P3 (LGHVSS-inspired, Phase 5B)
+model:
+  name: b5_shallow_ssg
+  scale: p2
+  scales: [p2, p3]
+  gate_module: shallow_ssg
+  scan_strategy: cross_scan
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  force_non_selective: false
+
+train:
+  epochs: 100
+  batch_size: 8

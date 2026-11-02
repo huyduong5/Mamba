@@ -1,4 +1,7 @@
-"""Bosch BSTLD Dataset loader.
+"""Bosch BSTLD Dataset loader (legacy YAML / folder layouts).
+
+Not used for Ultralytics train — production uses data/bosch/data.yaml + YOLO labels
+from scripts/prepare_bosch.py. This loader only supports original Bosch YAML labels.
 
 Supports multiple formats:
 1. Original Bosch format: rgb/train/*.png + label_files/train/*.yaml
@@ -14,12 +17,10 @@ Annotation format (original Bosch YAML):
       x_max: 120
       y_max: 230
 
-Classes (4): off(0), green(1), red(2), yellow(3)
+Classes (4): off(0), green(1), red(2), yellow(3) — SoT in class_map.py
 """
 
-import os
 import yaml
-import json
 from pathlib import Path
 from collections import defaultdict
 
@@ -28,16 +29,14 @@ from torch.utils.data import Dataset
 import cv2
 import numpy as np
 
+from tinylight_mamba.data.class_map import (
+    BSTLD_ORIGINAL_MAP,
+    YOLO_NAMES,
+)
 
-BSTLD_CLASS_NAMES = ["off", "green", "red", "yellow"]
+BSTLD_CLASS_NAMES = list(YOLO_NAMES)
+BSTLD_CLASS_MAP = BSTLD_ORIGINAL_MAP
 
-BSTLD_CLASS_MAP = {
-    "Green": 1, "Red": 2, "Yellow": 3,
-    "GreenLeft": 1, "GreenRight": 1, "GreenStraight": 1,
-    "GreenStraightLeft": 1, "GreenStraightRight": 1,
-    "RedLeft": 2, "RedRight": 2, "RedStraight": 2,
-    "RedStraightLeft": 2, "off": 0, "Off": 0,
-}
 
 
 class BoschBSTLD(Dataset):

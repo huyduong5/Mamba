@@ -1,0 +1,14 @@
+# Install hint for sol1 (adjust CUDA wheels as needed)
+torch>=2.1.0
+torchvision
+ultralytics>=8.3.0
+mamba-ssm
+causal-conv1d>=1.4.0
+numpy
+opencv-python
+pyyaml
+pandas
+scipy
+matplotlib
+pytest
+Pillow

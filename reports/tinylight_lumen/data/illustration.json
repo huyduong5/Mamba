@@ -1,0 +1,14 @@
+{
+  "image": "reports/tinylight_lumen/assets/original_scene.png",
+  "annotation": "reports/tinylight_lumen/data/scene_annotation.json",
+  "selection": "first lexicographic train annotation 100018.png.json; first object crop",
+  "original_image": "bstld-DatasetNinja/train/img/100018.png",
+  "original_annotation": "bstld-DatasetNinja/train/ann/100018.png.json",
+  "bbox": [
+    517,
+    288,
+    523,
+    302
+  ],
+  "class": "red"
+}

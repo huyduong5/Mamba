@@ -1,0 +1,18 @@
+# Phase 3a: learning rate. optimizer=auto picks AdamW, lr0 0.00125, momentum 0.9
+# here (iterations < 10000), so the grid brackets that value instead of repeating it.
+stage: p3a_lr
+reference: b0
+reference_stage: p2_baseline
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1280
+  seed: 0
+  set: {optimizer: AdamW, momentum: 0.9}
+runs:
+  - {name: lr0005, set: {lr0: 0.0005}}
+  - {name: lr002, set: {lr0: 0.002}}
+  - {name: lr004, set: {lr0: 0.004}}

@@ -1,0 +1,19 @@
+# Phase 3c: augmentation, one knob at a time from the default recipe.
+# Defaults: scale 0.5, close_mosaic 10, mixup 0.0, hsv_v 0.4. copy_paste needs masks.
+stage: p3c_aug
+reference: b0
+reference_stage: p2_baseline
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1280
+  seed: 0
+  train_min_free_mib: 7500  # B0 peaks at ~5.8 GB reserved at imgsz 1280, batch 8
+runs:
+  - {name: scale03, set: {scale: 0.3}}
+  - {name: close_mosaic5, set: {close_mosaic: 5}}
+  - {name: mixup01, set: {mixup: 0.1}}
+  - {name: hsv_v02, set: {hsv_v: 0.2}}

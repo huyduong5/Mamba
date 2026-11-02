@@ -1,0 +1,15 @@
+# Phase B3 screening (bl_screen_a): 30 epochs, seed 0, val_seq. Recipe per model is chosen
+# by scripts/choose_recipe.py (1536 only if tiny cls AP50 beats 1280 by > 0.013, mAP50 within 1 pt).
+stage: bl_screen_a
+base:
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  seed: 0
+  train_min_free_mib: 9000
+runs:
+  - {name: yolov8n_1280, group: yolov8n_1280, config: configs/model/baselines/yolov8n.yaml, imgsz: 1280}
+  - {name: yolov8n_1536, group: yolov8n_1536, config: configs/model/baselines/yolov8n.yaml, imgsz: 1536}
+  - {name: yolov9t_1280, group: yolov9t_1280, config: configs/model/baselines/yolov9t.yaml, imgsz: 1280}
+  - {name: yolov9t_1536, group: yolov9t_1536, config: configs/model/baselines/yolov9t.yaml, imgsz: 1536}
+  - {name: yolov10n_1280, group: yolov10n_1280, config: configs/model/baselines/yolov10n.yaml, imgsz: 1280}

@@ -1,0 +1,13 @@
+name: s2tld
+data_root: data/s2tld
+train_split: train
+val_split: val
+image_size: 1280
+num_classes: 4
+# Aligned with Bosch SoT; wait_on folded into yellow at prepare time
+class_names: ["off", "green", "red", "yellow"]
+harmonize_to_bosch:
+  0: 0
+  1: 1
+  2: 2
+  3: 3

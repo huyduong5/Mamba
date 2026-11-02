@@ -1,0 +1,13 @@
+# Phase B3 screening (bl_screen_b, YOLO12n moved to bl_screen_c): 30 epochs, seed 0, val_seq. Recipe per model is chosen
+# by scripts/choose_recipe.py (1536 only if tiny cls AP50 beats 1280 by > 0.013, mAP50 within 1 pt).
+stage: bl_screen_b
+base:
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  seed: 0
+  train_min_free_mib: 9000
+runs:
+  - {name: yolov10n_1536, group: yolov10n_1536, config: configs/model/baselines/yolov10n.yaml, imgsz: 1536, train_min_free_mib: 10500}  # 8.9 GB peak
+  - {name: yolo11n_1280, group: yolo11n_1280, config: configs/model/baselines/yolo11n.yaml, imgsz: 1280}
+  - {name: yolo11n_1536, group: yolo11n_1536, config: configs/model/baselines/yolo11n.yaml, imgsz: 1536}

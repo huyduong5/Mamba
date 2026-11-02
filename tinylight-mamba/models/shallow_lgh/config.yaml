@@ -1,0 +1,21 @@
+# LGHVSS shallow path only: SS2D (cross_scan) at P2 and P3.
+# Neck VSS and DynamicRF stay off. Separate run from offpath_p2.
+model:
+  name: shallow_lgh
+  gate_module: shallow_ssg
+  base: yolo26n-p2
+  pretrained: yolo26n.pt  # copy matching backbone/neck layers; B0 starts from COCO too
+  scale: p2
+  scales: [p2, p3]
+  scan_strategy: cross_scan
+  merge_mode: conv1d
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  gate_init_value: -4.0
+  use_neck_vss: false
+  use_dynamic_rf: false
+
+train:
+  epochs: 30
+  batch_size: 8

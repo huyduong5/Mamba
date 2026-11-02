@@ -1,0 +1,22 @@
+# Phase 4a: box loss for tiny localization on the Phase 3 recipe (B0, imgsz 1536).
+# Objective is class-aware tiny AP75; tiny AP50 may not drop by more than its noise floor.
+# All three use configs/loss/tinylight.yaml (size weight alpha 0.5, lambda_size 1.0) and
+# differ only in box_type. The class term stays Ultralytics BCE.
+stage: p4a_boxloss
+objective: tiny_cls75
+reference: imgsz1536
+reference_stage: p3b_imgsz
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_tuned.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  seed: 0
+  train_min_free_mib: 10500
+  loss_config: configs/loss/tinylight.yaml
+runs:
+  - {name: nwd_c128, loss_set: {box_type: nwd, nwd_c: 12.8}}
+  - {name: as_nwd, loss_set: {box_type: as_nwd}}
+  - {name: dual, loss_set: {box_type: dual}}

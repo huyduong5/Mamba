@@ -1,0 +1,25 @@
+{
+  "status": "implemented_pending_full_resolution_pilot",
+  "name": "lumen_mamba_v0",
+  "base": "yolo26n",
+  "insertion": "backbone_F3_with_F4_context",
+  "hidden": 64,
+  "backend": "mamba2",
+  "native_loss": true,
+  "nwd_lambda": 0.0,
+  "screen_epochs": 30,
+  "confirm_epochs": 100,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "imgsz": 1536,
+  "classes": [
+    "off",
+    "green",
+    "red",
+    "yellow"
+  ],
+  "test_during_selection": false
+}

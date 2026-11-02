@@ -1,0 +1,16 @@
+# Phase 5: DynamicRF before SPPF (+10.4% params, reference only) on the Phase 3 recipe.
+# No TinyLight loss: Phase 4a kept none.
+stage: p5_gmsppf
+reference: imgsz1536
+reference_stage: p3b_imgsz
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: models/gmsppf/config.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  seed: 0
+  train_min_free_mib: 11500
+runs:
+  - {name: gmsppf}

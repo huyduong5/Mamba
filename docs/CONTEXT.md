@@ -43,19 +43,21 @@ File này là **living document** — cập nhật liên tục trong suốt vòn
 
 ## 2. TRẠNG THÁI HIỆN TẠI CỦA DỰ ÁN
 
-> **Cập nhật lần cuối**: 2026-08-09
-> **Giai đoạn hiện tại**: P0.1 — đã dựng cây thư mục + codebase khung (52 files, 23 tests pass). Đang chờ dataset bosch để train thật.
+> **Kiểm tra trực tiếp sol1 2026-10-31**: bộ tuning hiện hành đã có metric; bảng final có 8 cấu hình, 22 run test (7 cấu hình × 3 seed + Mamba-YOLO-T seed 0). Đã xuất snapshot và báo cáo tại `results/sol1_20261031/REPORT.md`. Hai seed Mamba còn thiếu đã xếp hàng trên GPU 0/1, PID worker 454021/454022, trạng thái WAITING_FOR_GPU do hai GPU đang chạy dự án PAR. Các mục lịch sử bên dưới chưa được audit lại toàn bộ; không coi checklist cũ là trạng thái server hiện tại.
+
+> **Cập nhật lần cuối**: 2026-10-12
+> **Giai đoạn hiện tại**: Label→Metric→Arch→Loss plan đang triển khai. Bosch label PASS; LISA nc=3 + S2TLD YOLO contracts khoá; `ap_by_bucket` thật; `hybrid_h` ≠ B5; AS-NWD hook. B0 GPU1 sol1 không interrupt. Research-Done: chưa.
 
 ### 2.1. Checklist trạng thái theo Phase (đối chiếu Implementation Plan Mục 13, v4)
 
 ```
 Phase P0 (bắt buộc):
-[ ] P0.1  — Dựng cây thư mục + env setup
-[ ] P0.2  — Implement SSG + scan_order + gate_utils (dùng Mamba-2 engine)
-[ ] P0.3  — Implement B1, B2 + param_flop_check
-[ ] P0.4  — Wrapper tích hợp YOLO26 (bao gồm P2/P3/P4/P5 scale)
-[ ] P0.5  — Data pipeline Bosch + size_bucket + leakage check
-[ ] P0.6  — Train B0 baseline thật trên Bosch  ← MỐC KHOÁ Research Contract (xem Mục 5)
+[x] P0.1  — Dựng cây thư mục + env setup  (2026-10-12 cleanup + production py)
+[x] P0.2  — Implement SSG + scan_order + gate_utils (dùng Mamba-2 engine)
+[x] P0.3  — Implement B1, B2 + param_flop_check
+[x] P0.4  — Wrapper tích hợp YOLO26 (BackboneGateLayer anti-fuse)
+[x] P0.5  — Data pipeline Bosch + size_bucket + leakage check (61.57% tiny)
+[ ] P0.6  — Train B0 baseline thật trên Bosch  ← MỐC KHOÁ Research Contract (xem Mục 5) — chạy trên sol1
 [ ] P0.7  — Ablation A1 (scale: P2/P3/P4/P5) — pilot 1 seed
 [ ] P0.8  — Ablation A3, A4, A7 — multi-seed n=3
 [ ] P0.9  — Statistical Significance Test (paired t-test, Wilcoxon, Cohen's d) cho A3/A4
@@ -130,7 +132,7 @@ Phase P2 (stretch — CHƯA bắt đầu khi P1 chưa xong hết):
 | **Novelty KHÔNG dựa vào** | "Đầu tiên kết hợp YOLO26+Mamba" — chỉ là điều kiện cần, không phải nội dung chính |
 | **Novelty dựa vào** | Nghiên cứu có kiểm soát về scale (P2-P5)/scan/selectivity/context/generalization cho tiny-object SSM intervention |
 
-**Nguồn đầy đủ**: `ContextMamba_Research_Plan_Final.md` Mục 2-4 (RQ+Contribution), Mục 3 (giả thuyết đầy đủ).
+**Nguồn đầy đủ**: `TinyLight_Mamba_Research_Plan.md` Mục 2-4 (RQ+Contribution), Mục 3 (giả thuyết đầy đủ).
 
 ### 3.1. Chuẩn evaluation bổ sung (từ Evaluation Review + v4)
 
@@ -217,7 +219,12 @@ results/param_flop_report.json                — verify B1/B2 matched-capacity
 
 - Không làm temporal/video — chỉ static image.
 - Không redesign backbone/neck YOLO26 — chỉ chèn 1 module gate.
-- **Dataset core**: Bosch BSTLD (duy nhất). Dataset test thứ 2 (TBD) chỉ cho A6. Dataset thứ 3 (DTLD) chỉ khi P0+P1 xong.
+- **Label contract locked (Bosch)** — không đổi id class sau P0.6: `0=off, 1=green, 2=red, 3=yellow` (DatasetNinja / YOLO). Chi tiết: `docs/LABEL_AUDIT_BOSCH.md`. Legacy PascalCase chỉ cho YAML Bosch gốc.
+- **LISA SoT**: Roboflow YOLO **nc=3** `go/stop/warning` — `docs/LABEL_AUDIT_LISA.md`; A6 qua `harmonize_to_bosch("lisa", id)`.
+- **S2TLD SoT**: VOC→YOLO Bosch-aligned 4-class; `wait_on→yellow` — `docs/LABEL_AUDIT_S2TLD.md`.
+- **Loss contract**: AS-NWD (`docs/LOSS_ASNWD.md`); claim TinyLight loss chỉ khi train hook `tinylight_loss_hooked=True`.
+- **hybrid_h**: ShallowSSG(P2+P3)+LocalSSG(P3)+NeckVSS+DynamicRF — **không** alias B5; run_id riêng.
+- **Dataset core**: Bosch BSTLD. A6: LISA/S2TLD sau audit `pass=true`. VisDrone = stress only.
 - Ngưỡng tiêu chí (a)-(e) ở Mục 3 — cố định. Riêng (a): "≥2 split của Bosch" (thay vì "cả Bosch & DTLD").
 - Size bucket cố định (Mục 4.4) — không đổi.
 - n ≥ 3 seed cho mọi con số dùng làm bằng chứng chính.
@@ -234,19 +241,18 @@ results/param_flop_report.json                — verify B1/B2 matched-capacity
 
 ## 6. VIỆC TIẾP THEO CẦN LÀM
 
-> **Trạng thái hiện tại**: chưa có dòng code nào được viết. Tài liệu đã được audit và restructure (v4, 2026-08-09).
+> **Ưu tiên sau phiên 2026-10-31**: theo dõi `/mnt/data8tb/huydq/projects/tinylight-mamba/results/completion_20261031/` trên sol1. Worker tự chạy Mamba-YOLO-T seed 1/2 (100ep, 1536, batch 2), val/test và cập nhật baseline_table khi GPU trống. Không khởi chạy trùng; tải lại bảng khi cả hai state SUCCESS. Nếu FAILED, đọc log trước khi retry. Yêu cầu người dùng chạy nốt thay thế quyết định 2026-10-24 dừng Mamba ở một seed.
 
-**Việc tiếp theo (theo đúng thứ tự P0)**:
-1. `P0.1` — Dựng cây thư mục dự án theo đúng cấu trúc ở `TinyLight_Mamba_Implementation_Plan.md` (v4), viết `scripts/setup_env.sh` cài Mamba-2 engine.
-2. Sau khi P0.1 đạt DONE WHEN (pytest chạy sạch trên logic thuần Python) → chuyển sang `P0.2` (implement SSG với Mamba-2).
-3. Không được nhảy cóc sang P0.3 trở đi trước khi P0.1, P0.2 đạt Code-Done + có test pass.
-4. Khi tới P0.8, lập tức nối tiếp bằng P0.9-P0.12 trên cùng bộ kết quả.
+> **Trạng thái hiện tại (2026-10-12)**: Plan code + local CPU smoke xong (audits PASS, hybrid/AS-NWD/LISA smoke, `ap_by_bucket` pipeline + metrics.json). Sol1 sync/eval B0 bị chặn DNS từ máy này — chạy `scripts/run_plan_remaining.sh sol1` khi SSH được.
 
-**Trước khi bắt đầu P0.1, agent nên**:
-- Đọc `TinyLight_Mamba_Implementation_Plan.md` Mục 1-3 đầy đủ, và lướt nhanh Mục 20-24.
-- Xác nhận môi trường có GPU CUDA khả dụng, ghi vào Mục 2.2 nếu không có.
-- Xác nhận Bosch có cung cấp nhãn occlusion/condition_tags không.
-- Đọc `RESEARCH_REVIEW_v4.md` để hiểu toàn bộ lý do thay đổi giữa v3→v4.
+**Thứ tự tiếp**:
+1. Không kill B0 seed0/1 trên GPU1.
+2. Khi có `best.pt`: `python -m tinylight_mamba.evaluate ...` → cập nhật `docs/RESULTS.md` từ `metrics.json`.
+3. GPU slot trống: smoke `hybrid_h`; loss ablation AS-NWD 30ep (output-dir riêng, không ghi đè `results/b0/`).
+4. Sau LISA/S2TLD audit JSON xanh trên sol1: A6 smoke (`SMOKE_SECONDARY=1`).
+5. Research gate: chỉ tin mAP khi label PASS + `ap_by_bucket` thật + (nếu claim loss) AS-NWD ablation có số.
+
+Xem `CHANGELOG_RESEARCH.md` entries 2026-10-12 (labels / AS-NWD / hybrid_h).
 
 ---
 
@@ -255,7 +261,7 @@ results/param_flop_report.json                — verify B1/B2 matched-capacity
 | Tình huống | Đọc file nào | Mục cụ thể |
 |---|---|---|
 | Mới bắt đầu phiên làm việc | `CONTEXT.md` (file này) | Toàn bộ, 5 phút |
-| Cần biết *vì sao* một thiết kế tồn tại | `ContextMamba_Research_Plan_Final.md` | Tra theo Mục tương ứng |
+| Cần biết *vì sao* một thiết kế tồn tại | `TinyLight_Mamba_Research_Plan.md` | Tra theo Mục tương ứng |
 | Không chắc nên làm gì khi 2 lựa chọn đều "hợp lý" | `PROJECT_SPEC.md` | Mục 7 (thứ tự ưu tiên ra quyết định) |
 | Cần viết code cụ thể, tra API/cấu trúc file | `TinyLight_Mamba_Implementation_Plan.md` | Tra theo Mục tương ứng |
 | Kết quả không như kỳ vọng, không chắc có nên đổi thiết kế | `PROJECT_SPEC.md` | Mục 2.4 (negative results), Mục 5 (research contract) |
@@ -286,3 +292,32 @@ results/param_flop_report.json                — verify B1/B2 matched-capacity
 - Mục 2 (trạng thái) và Mục 6 (việc tiếp theo) **phải cập nhật sau mỗi phiên làm việc có thay đổi trạng thái**.
 - Nếu phát hiện Mục 2/6 không khớp với trạng thái thực tế, **sửa lại ngay lập tức**.
 - **v4 (2026-08-09)**: Toàn bộ file được restructure dựa trên `RESEARCH_REVIEW_v4.md` — các thay đổi chính: (1) Bosch là dataset core duy nhất, (2) Mamba-2 làm engine mặc định, (3) thêm P2 scale, (4) image_size ≥ 960, (5) sửa tiêu chí (a) thành "≥2 split của Bosch".
+
+
+### Cập nhật 2026-10-31 22:12 (giờ Việt Nam)
+
+Theo yêu cầu chạy ngay khi còn VRAM, đã bỏ điều kiện GPU rảnh hoàn toàn, dùng ngưỡng 11.000 MiB trống như launcher Mamba hiện có, batch 2. Hai worker đã chuyển RUNNING: GPU0 seed1 worker PID454542, train PID455347; GPU1 seed2 worker PID454543, train PID455341. Giữ nguyên các tiến trình PAR. Thông tin WAITING_FOR_GPU trước đó là trạng thái lịch sử.
+
+## Phiên thiết kế 2026-11-01
+
+Theo yêu cầu người dùng, tạo nhánh nghiên cứu riêng `experiments/lumen_mamba/` gồm literature ledger, PLAN P0–P7, prototype context adapter/NWD và cấu hình. Chưa có detector adapter/trainer end-to-end, chưa train/deploy server. Syntax/JSON pass; CPU tensor tests chưa chạy vì Python local thiếu torch. Tiếp theo: hoàn tất full-text prior-art audit, CUDA tests, trainer integration và P0 data contract. Không thay contract/tiến trình TinyLight hiện hành.
+
+## Cập nhật triển khai LUMEN
+
+Đã viết `experiments/lumen_mamba/src/lumen_mamba/{model,train,evaluate,profile}.py`, cấu hình baseline/CNN/Mamba/NWD và launcher scorer chung. CPU tests đã pass: gate/loss gradients, zero-adapter equivalence, loss trên cả hai branch, synthetic epoch → checkpoint → predict/eval. Môi trường local `/home/yue/miniconda3/envs/tinylight-mamba` có torch; ghi chú trước về thiếu torch chỉ đúng Python mặc định. Server validation dùng bản copy `/tmp/lumen-code-validation`, không thay pipeline cũ. Tiếp theo full-resolution pilot và scientific ablations, không tự coi model đã cải thiện.
+
+LUMEN CUDA smoke trên sol1 PASS: real Mamba2 forward/backward, AMP, half checkpoint reload; dùng headdim8, use_mem_eff_path=False và CC=/usr/bin/gcc-12. Không nâng cấp package của server.
+
+Correction: native JSON evaluation auto-installed faster-coco-eval through Ultralytics. Added YOLO_AUTOINSTALL=false for subsequent LUMEN commands. GPU synthetic train+NWD/reload/predict/eval completed PASS.
+
+## LUMEN server launch 2026-11-01
+
+Deployed to `/mnt/data8tb/huydq/projects/tinylight-mamba/experiments/lumen_mamba`. Full-resolution pilot 1536/batch2 passed for real Mamba2 (2373 MiB peak allocated) and CNN (2133 MiB). Started GPU0 worker592547 for mamba2_1536_b2_30ep_s0, GPU1 worker591107 for baseline_1536_b2_30ep_s0 then cnn_control_1536_b2_30ep_s0. 30 epochs, seed0, pretrained yolo26n, native loss, train_tune/val_seq, workers0. Existing PAR/Mamba-T jobs preserved. After training each worker scores validation with shared scorer; no test. Logs/source snapshot under results/launch_20261101 on server. Full convergence/accuracy not yet known.
+
+## 2026-11-02 LUMEN continuation
+
+All seed0 30ep runs completed with shared validation scores. Tiny AP50 baseline .5307, CNN .5323, Mamba .4993: no promotion. User requested use of free GPU capacity. Launched seed1 fixed-recipe confirmation on GPU0 (Mamba), GPU1 (baseline then CNN), logs experiments/lumen_mamba/results/launch_20261102 on sol1. No new loss/100ep run authorized by scientific gate; preserve negative result.
+
+## 2026-11-02 — PDF report delivered
+
+Created 24-slide Vietnamese report `output/pdf/TinyLight_LUMEN_Report.pdf` styled after repository `Slide (6).pdf`. Reproducible source/assets/frozen JSON/provenance/QA at `reports/tinylight_lumen/`. Snapshot 18:50 +07 includes three Mamba-YOLO-T seeds and LUMEN seed0; seed1 still running. All 24 pages rendered; page size/numbering/fonts/text bounds/numeric checks passed. Actual shared-scorer buckets use original image coordinates (documented explicitly); no model/training changes made. To update after seed1: take a new read-only snapshot and revise frozen report inputs, keeping test/validation separate.

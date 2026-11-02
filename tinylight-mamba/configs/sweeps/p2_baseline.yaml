@@ -1,0 +1,14 @@
+# Phase 2: B0 default recipe on train_tune, three seeds. Sets the noise floor.
+stage: p2_baseline
+reference: b0
+writes_noise_floor: true
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1280
+runs:
+  - {name: b0_s0, group: b0, seed: 0}
+  - {name: b0_s1, group: b0, seed: 1}
+  - {name: b0_s2, group: b0, seed: 2}

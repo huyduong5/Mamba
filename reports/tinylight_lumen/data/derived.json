@@ -1,0 +1,196 @@
+{
+  "benchmark": [
+    {
+      "model": "YOLO26n (1280)",
+      "n": 3,
+      "tiny": [
+        0.5914333333333334,
+        0.008195323869947655
+      ],
+      "map50": [
+        0.6256627227050319,
+        0.017997296217619026
+      ],
+      "map95": [
+        0.2913283057074855,
+        0.010365607265364972
+      ],
+      "sources": [
+        "results/final_test/p6_b0_100ep/b0_100ep_s2/metrics_scorer.json",
+        "results/final_test/p6_b0_100ep/b0_100ep_s1/metrics_scorer.json",
+        "results/final_test/p6_b0_100ep/b0_100ep_s0/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLO26n (1536)",
+      "n": 3,
+      "tiny": [
+        0.5850333333333333,
+        0.021980521680190695
+      ],
+      "map50": [
+        0.6459380771255794,
+        0.015178471712095616
+      ],
+      "map95": [
+        0.30952490212211653,
+        0.00809113238276217
+      ],
+      "sources": [
+        "results/final_test/p6_winner_100ep/imgsz1536_100ep_s0/metrics_scorer.json",
+        "results/final_test/p6_winner_100ep/imgsz1536_100ep_s2/metrics_scorer.json",
+        "results/final_test/p6_winner_100ep/imgsz1536_100ep_s1/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLOv8n",
+      "n": 3,
+      "tiny": [
+        0.5781999999999999,
+        0.00901165911472466
+      ],
+      "map50": [
+        0.6357428759922396,
+        0.008134654996603326
+      ],
+      "map95": [
+        0.30267391599756127,
+        0.016722706472161248
+      ],
+      "sources": [
+        "results/final_test/bl_final_yolov8n/yolov8n_100ep_s1/metrics_scorer.json",
+        "results/final_test/bl_final_yolov8n/yolov8n_100ep_s0/metrics_scorer.json",
+        "results/final_test/bl_final_yolov8n/yolov8n_100ep_s2/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLOv9t",
+      "n": 3,
+      "tiny": [
+        0.5966666666666667,
+        0.013504196878501604
+      ],
+      "map50": [
+        0.6509155686662104,
+        0.014426864349839707
+      ],
+      "map95": [
+        0.30970744990958204,
+        0.005718479353862169
+      ],
+      "sources": [
+        "results/final_test/bl_final_yolov9t/yolov9t_100ep_s2/metrics_scorer.json",
+        "results/final_test/bl_final_yolov9t/yolov9t_100ep_s0/metrics_scorer.json",
+        "results/final_test/bl_final_yolov9t/yolov9t_100ep_s1/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLOv10n",
+      "n": 3,
+      "tiny": [
+        0.6103,
+        0.008080222769206346
+      ],
+      "map50": [
+        0.6546060026591619,
+        0.009880254478606935
+      ],
+      "map95": [
+        0.32023351114617904,
+        0.014900707802393725
+      ],
+      "sources": [
+        "results/final_test/bl_final_yolov10n/yolov10n_100ep_s2/metrics_scorer.json",
+        "results/final_test/bl_final_yolov10n/yolov10n_100ep_s1/metrics_scorer.json",
+        "results/final_test/bl_final_yolov10n/yolov10n_100ep_s0/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLO11n",
+      "n": 3,
+      "tiny": [
+        0.5826666666666667,
+        0.020730251646647557
+      ],
+      "map50": [
+        0.6272447039155177,
+        0.025929434846454054
+      ],
+      "map95": [
+        0.28155786150259865,
+        0.014310233843646263
+      ],
+      "sources": [
+        "results/final_test/bl_final_yolo11n/yolo11n_100ep_s2/metrics_scorer.json",
+        "results/final_test/bl_final_yolo11n/yolo11n_100ep_s0/metrics_scorer.json",
+        "results/final_test/bl_final_yolo11n/yolo11n_100ep_s1/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "YOLO12n",
+      "n": 3,
+      "tiny": [
+        0.6078,
+        0.010415853301578333
+      ],
+      "map50": [
+        0.6584208219415656,
+        0.01087161942480368
+      ],
+      "map95": [
+        0.33451916706440044,
+        0.019654744309591556
+      ],
+      "sources": [
+        "results/final_test/bl_final_yolo12n/yolo12n_100ep_s2/metrics_scorer.json",
+        "results/final_test/bl_final_yolo12n/yolo12n_100ep_s1/metrics_scorer.json",
+        "results/final_test/bl_final_yolo12n/yolo12n_100ep_s0/metrics_scorer.json"
+      ]
+    },
+    {
+      "model": "Mamba-YOLO-T",
+      "n": 3,
+      "tiny": [
+        0.3983333333333333,
+        0.12557966926749461
+      ],
+      "map50": [
+        0.45357174099362824,
+        0.14669449879703486
+      ],
+      "map95": [
+        0.1894736471215882,
+        0.08186825212286114
+      ],
+      "sources": [
+        "results/final_test/bl_final_mamba_t/mamba_t_100ep_s2/metrics.json",
+        "results/final_test/bl_final_mamba_t/mamba_t_100ep_s0/metrics.json",
+        "results/final_test/bl_final_mamba_t/mamba_t_100ep_s1/metrics.json"
+      ]
+    }
+  ],
+  "lumen_seed0": [
+    {
+      "model": "Baseline",
+      "tiny": 0.5307,
+      "map50": 0.6287655331214437,
+      "params": 2.5353,
+      "source": "experiments/lumen_mamba/results/baseline_1536_b2_30ep_s0/val_shared/metrics_scorer.json"
+    },
+    {
+      "model": "CNN control",
+      "tiny": 0.5323,
+      "map50": 0.6283149852024792,
+      "params": 2.6073,
+      "source": "experiments/lumen_mamba/results/cnn_control_1536_b2_30ep_s0/val_shared/metrics_scorer.json"
+    },
+    {
+      "model": "LUMEN-Mamba",
+      "tiny": 0.4993,
+      "map50": 0.6121322494281356,
+      "params": 2.6312,
+      "source": "experiments/lumen_mamba/results/mamba2_1536_b2_30ep_s0/val_shared/metrics_scorer.json"
+    }
+  ],
+  "snapshot_time": "2026-11-02T18:50:27.129672+07:00"
+}

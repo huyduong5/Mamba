@@ -1,0 +1,6 @@
+{
+  "base": "yolo26n",
+  "backend": "mamba2",
+  "hidden": 64,
+  "nwd_lambda": 0.1
+}

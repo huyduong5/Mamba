@@ -1,0 +1,17 @@
+{
+  "pages": 24,
+  "page_size_pt": [
+    960,
+    540
+  ],
+  "numbering": "1/22–22/22",
+  "text_bounds": "PASS",
+  "vietnamese_text": "PASS",
+  "benchmark_numeric_crosscheck": "PASS",
+  "fonts": [
+    "AAAAAA+DejaVuSans",
+    "AAAAAA+DejaVuSans-Bold"
+  ],
+  "sha256": "a1b29b806645b5b9736d932c750a69bbcaef84b9aec47bd02e32f1c176b248cd",
+  "visual_review": "All rendered pages reviewed; high-resolution checks on architecture, adapter, results and references."
+}

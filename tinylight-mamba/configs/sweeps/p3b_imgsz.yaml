@@ -1,0 +1,15 @@
+# Phase 3b: input resolution. Bosch frames are 1280x720; 1536 upsamples so tiny lamps
+# cover more stride-8 cells. Batch stays 8; if Ultralytics halves it on OOM the
+# train log says so and the run is a protocol deviation.
+stage: p3b_imgsz
+reference: b0
+reference_stage: p2_baseline
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  seed: 0
+runs:
+  - {name: imgsz1536, imgsz: 1536, train_min_free_mib: 10500}  # ~1.44x the 5.8 GB at 1280

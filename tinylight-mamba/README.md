@@ -10,40 +10,49 @@ Can selective state-space propagation (Mamba-2/SSD) improve tiny object (6-20px)
 
 ```bash
 bash scripts/setup_env.sh
+# or: pip install -e ".[mamba,dev]"
 ```
 
 ## Dataset
 
-Download Bosch BSTLD from https://hci.iwr.uni-heidelberg.de/node/6132
+Bosch BSTLD (core). Prepare YOLO format:
 
-Expected structure:
-```
-data/bosch/
-  rgb/train/
-  rgb/test/
-  label_files/train/
-  label_files/test/
+```bash
+python scripts/prepare_bosch.py \
+  --input ../bstld-DatasetNinja \
+  --output data/bosch
+python scripts/verify_leakage.py --data-root data/bosch
 ```
 
 ## Quick Start
 
 ```bash
-# Verify no data leakage
-python scripts/verify_leakage.py --data-root data/bosch
+# Smoke train (1–2 epochs)
+bash scripts/smoke_train.sh
 
-# Inspect YOLO26 layer structure
-python scripts/inspect_yolo26_layers.py
-
-# Train baseline B0
+# B0 baseline
 python -m tinylight_mamba.train \
     --config configs/model/b0_yolo26.yaml \
     --dataset-config configs/dataset/bosch.yaml \
     --output-dir results/baseline
 
-# Evaluate
+# Evaluate (re-injects gate from config when needed)
 python -m tinylight_mamba.evaluate \
     --model results/baseline/weights/best.pt \
+    --config configs/model/b0_yolo26.yaml \
     --output-dir results/baseline/eval
+
+# Ablations (replaces Colab notebooks)
+python -m tinylight_mamba.run_ablation --which a1_scale --seeds 0
+python -m tinylight_mamba.run_ablation --which a4_matched --seeds 0,1,2
+```
+
+## Sol1 server
+
+```bash
+# After SSH key setup (never put passwords in scripts):
+bash scripts/sol1_sync.sh
+bash scripts/sol1_train.sh smoke
 ```
 
 ## Tests
@@ -54,8 +63,8 @@ pytest tests/ -v
 
 ## Documentation
 
-- `../CONTEXT.md` — Living project context
-- `../ContextMamba_Research_Plan_Final.md` — Research plan
-- `../PROJECT_SPEC.md` — Project specification
-- `../TinyLight_Mamba_Implementation_Plan.md` — Implementation plan
-- `../RESEARCH_REVIEW_v4.md` — v4 research audit
+- [`../docs/CONTEXT.md`](../docs/CONTEXT.md) — Living project context
+- [`../docs/TinyLight_Mamba_Research_Plan.md`](../docs/TinyLight_Mamba_Research_Plan.md) — Research plan
+- [`../docs/PROJECT_SPEC.md`](../docs/PROJECT_SPEC.md) — Project specification
+- [`../docs/TinyLight_Mamba_Implementation_Plan.md`](../docs/TinyLight_Mamba_Implementation_Plan.md) — Implementation plan
+- [`../papers/`](../papers/) — Source PDFs (Mamba-YOLO, LGHVSS, Persistence)

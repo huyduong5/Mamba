@@ -1,12 +1,56 @@
+# Data (large)
 bstld-DatasetNinja/
+tinylight-mamba/data/
+**/data/bosch/
+**/data/lisa/
+**/data/bdd_tl/
+**/data/visdrone/
+**/data/s2tld/
+S2TLD*.zip
+archive*.zip
+
+# Results / runs / checkpoints
 results/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-.env
-.venv/
-venv/
+tinylight-mamba/results/
+tinylight-mamba/runs/
+**/runs/
 *.pt
 *.ckpt
-tinylight-mamba/data/
+*.onnx
+*.engine
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Env / secrets — never commit credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+id_rsa*
+*_rsa
+*_ed25519
+
+# Archives / packages
 tinylight-mamba/*.zip
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db

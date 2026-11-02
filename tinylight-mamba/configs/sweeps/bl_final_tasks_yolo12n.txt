@@ -1,0 +1,4 @@
+# YOLO12n rerun at batch 4 (2026-10-26): the first final runs were halved to batch 1-2 by OOM.
+bl_final_yolo12n yolo12n_100ep_s0 13000
+bl_final_yolo12n yolo12n_100ep_s1 13000
+bl_final_yolo12n yolo12n_100ep_s2 13000

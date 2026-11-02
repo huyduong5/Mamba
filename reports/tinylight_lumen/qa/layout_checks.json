@@ -1,0 +1,1490 @@
+[
+  {
+    "page": 1,
+    "text": "KHOA TOÁN - CƠ - TIN HỌC",
+    "x": 143,
+    "y": 35,
+    "w": 440,
+    "h": 29.040000000000003
+  },
+  {
+    "page": 1,
+    "text": "TRƯỜNG ĐẠI HỌC<br/>KHOA HỌC TỰ NHIÊN",
+    "x": 585,
+    "y": 33,
+    "w": 245,
+    "h": 52.800000000000004
+  },
+  {
+    "page": 1,
+    "text": "Phát hiện đèn giao thông nhỏ<br/>với YOLO và Mamba",
+    "x": 215,
+    "y": 206,
+    "w": 530,
+    "h": 76.56
+  },
+  {
+    "page": 1,
+    "text": "Dương Quang Huy - 23001524",
+    "x": 200,
+    "y": 365,
+    "w": 560,
+    "h": 31.68
+  },
+  {
+    "page": 1,
+    "text": "Báo cáo nghiên cứu | Cập nhật 02/11/2026, 18:50 (UTC+7)",
+    "x": 170,
+    "y": 416,
+    "w": 620,
+    "h": 15.84
+  },
+  {
+    "page": 2,
+    "text": "Nội dung",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 2,
+    "text": "1/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 2,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 2,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 2,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 2,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 2,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 2,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 2,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 2,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 2,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 2,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 3,
+    "text": "Giới thiệu và tổng quan",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 3,
+    "text": "2/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 3,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 3,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 3,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 3,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 3,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 3,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 3,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 3,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 3,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 3,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 4,
+    "text": "Đặt vấn đề",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 4,
+    "text": "3/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 4,
+    "text": "Một đèn nhỏ,<br/>hai yêu cầu đồng thời",
+    "x": 35,
+    "y": 96,
+    "w": 300,
+    "h": 102.96000000000001
+  },
+  {
+    "page": 4,
+    "text": "Định vị chính xác vị trí đèn và nhận dạng trạng thái trong cảnh giao thông phức tạp.",
+    "x": 35,
+    "y": 178,
+    "w": 285,
+    "h": 75.24000000000001
+  },
+  {
+    "page": 4,
+    "text": "• Ít pixel mô tả vật thể<br/>• Sai lệch box nhỏ làm IoU giảm mạnh<br/>• Nền sáng và lớp off gây khó phân biệt",
+    "x": 35,
+    "y": 280,
+    "w": 290,
+    "h": 112.2
+  },
+  {
+    "page": 4,
+    "text": "Khung vàng: ground truth; crop phóng đại",
+    "x": 350,
+    "y": 431,
+    "w": 400,
+    "h": 15.84
+  },
+  {
+    "page": 4,
+    "text": "Nguồn: Bosch / DatasetNinja, original_scene.png; chọn ảnh đầu theo thứ tự tên. Đây không phải prediction.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 5,
+    "text": "Tổng quan các hướng tiếp cận",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 5,
+    "text": "4/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 5,
+    "text": "CNN / YOLO",
+    "x": 56,
+    "y": 114,
+    "w": 385,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 5,
+    "text": "Đặc trưng cục bộ, detector hiệu quả.<br/>Baseline: YOLO26n, v8n, v9t, v10n.",
+    "x": 56,
+    "y": 154,
+    "w": 385,
+    "h": 42.24
+  },
+  {
+    "page": 5,
+    "text": "Attention",
+    "x": 516,
+    "y": 114,
+    "w": 385,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 5,
+    "text": "Mở rộng tương tác giữa vùng ảnh.<br/>YOLO12n là đối chứng thực tế.",
+    "x": 516,
+    "y": 154,
+    "w": 385,
+    "h": 42.24
+  },
+  {
+    "page": 5,
+    "text": "Mamba / SSM",
+    "x": 56,
+    "y": 279,
+    "w": 385,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 5,
+    "text": "Selective state-space và scan không gian.<br/>Mamba-YOLO; LocalMamba [1,2].",
+    "x": 56,
+    "y": 319,
+    "w": 385,
+    "h": 42.24
+  },
+  {
+    "page": 5,
+    "text": "Tăng độ phân giải",
+    "x": 516,
+    "y": 279,
+    "w": 385,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 5,
+    "text": "Input lớn hoặc chia lát SAHI [5].<br/>Cần báo cả độ chính xác và chi phí.",
+    "x": 516,
+    "y": 319,
+    "w": 385,
+    "h": 42.24
+  },
+  {
+    "page": 5,
+    "text": "[1] Mamba-YOLO, arXiv:2406.05835. [2] LocalMamba, arXiv:2403.09338. [5] SAHI, arXiv:2202.06934.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 6,
+    "text": "Đối tượng nghiên cứu",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 6,
+    "text": "5/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 6,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 6,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 6,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 6,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 6,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 6,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 6,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 6,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 6,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 6,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 7,
+    "text": "Bộ dữ liệu nghiên cứu",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 7,
+    "text": "6/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 7,
+    "text": "Khóa class ID: 0 = off, 1 = green, 2 = red, 3 = yellow.",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 7,
+    "text": "Nguồn: Bosch splits/split_report.json; metrics_scorer.json (n_images); docs/LABEL_AUDIT_*.md.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 8,
+    "text": "Đặc tả bài toán",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 8,
+    "text": "7/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 8,
+    "text": "Ảnh RGB",
+    "x": 51,
+    "y": 120,
+    "w": 177,
+    "h": 21.12
+  },
+  {
+    "page": 8,
+    "text": "Detector",
+    "x": 309,
+    "y": 120,
+    "w": 252,
+    "h": 21.12
+  },
+  {
+    "page": 8,
+    "text": "Box + class<br/>+ confidence",
+    "x": 639,
+    "y": 120,
+    "w": 267,
+    "h": 42.24
+  },
+  {
+    "page": 8,
+    "text": "Scorer hiện hành chia bucket theo tọa độ ảnh gốc, không theo kích thước input đã resize.",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 8,
+    "text": "Nguồn kiểm tra code: ap_by_bucket.load_gt() và size_bucket.py trên sol1; khác mô tả resize trong tài liệu cũ.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 9,
+    "text": "Lý thuyết và phương pháp",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 9,
+    "text": "8/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 9,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 9,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 9,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 9,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 9,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 9,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 9,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 9,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 9,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 9,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 10,
+    "text": "Cơ sở lý thuyết",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 10,
+    "text": "9/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 10,
+    "text": "Ba vai trò được tách riêng trong giả thuyết LUMEN",
+    "x": 35,
+    "y": 85,
+    "w": 890,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 10,
+    "text": "Câu hỏi: context từ Mamba có bổ sung ích lợi vượt quá việc thêm tham số?",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 10,
+    "text": "[1,2] Mamba-YOLO / LocalMamba; [3] MambaOut, arXiv:2405.07992. Kiến trúc LUMEN là đề xuất của dự án.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 11,
+    "text": "Baseline và giao thức so sánh",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 11,
+    "text": "10/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 11,
+    "text": "Không đặt số test 100 epoch và số validation 30 epoch vào cùng một bảng xếp hạng.",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 11,
+    "text": "Nguồn: final_test/*/metrics_scorer.json; bl_final_mamba_t/*/metrics.json; LUMEN manifest.json.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 12,
+    "text": "Những gì đã thử và bài học",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 12,
+    "text": "11/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 12,
+    "text": "Nguồn: docs/RESULTS.md, Decision log 15-29/10/2026; LUMEN docs/VALIDATION.md. Không tái dùng số legacy lỗi.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 13,
+    "text": "Kiến trúc LUMEN-Mamba",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 13,
+    "text": "12/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 13,
+    "text": "Ảnh RGB",
+    "x": 44,
+    "y": 120,
+    "w": 112,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "YOLO26n<br/>backbone",
+    "x": 219,
+    "y": 115,
+    "w": 152,
+    "h": 42.24
+  },
+  {
+    "page": 13,
+    "text": "F3 (stride 8)",
+    "x": 439,
+    "y": 120,
+    "w": 152,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "F4 (stride 16)",
+    "x": 439,
+    "y": 220,
+    "w": 152,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "F5 / deep path",
+    "x": 439,
+    "y": 320,
+    "w": 152,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "Local correction",
+    "x": 689,
+    "y": 110,
+    "w": 217,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "Axial Mamba + resize",
+    "x": 689,
+    "y": 220,
+    "w": 217,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "Gate + residual → F3′",
+    "x": 689,
+    "y": 320,
+    "w": 217,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "Neck + Detect head",
+    "x": 674,
+    "y": 415,
+    "w": 232,
+    "h": 21.12
+  },
+  {
+    "page": 13,
+    "text": "F3 identity đi thẳng vào residual.<br/>Adapter sửa skip F3 dùng bởi neck;<br/>đường F4/F5 backbone giữ nguyên.",
+    "x": 35,
+    "y": 272,
+    "w": 340,
+    "h": 71.28
+  },
+  {
+    "page": 13,
+    "text": "Nguồn: lumen_mamba/model.py::_predict_once và blocks.py::ContextAdapter. Sơ đồ chức năng, không theo tỷ lệ tensor.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 14,
+    "text": "Local-context adapter",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 14,
+    "text": "13/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 14,
+    "text": "F4 → Conv 1×1",
+    "x": 44,
+    "y": 113,
+    "w": 237,
+    "h": 21.12
+  },
+  {
+    "page": 14,
+    "text": "Scan hàng: → và ←",
+    "x": 369,
+    "y": 90,
+    "w": 252,
+    "h": 21.12
+  },
+  {
+    "page": 14,
+    "text": "Scan cột: ↓ và ↑",
+    "x": 369,
+    "y": 155,
+    "w": 252,
+    "h": 21.12
+  },
+  {
+    "page": 14,
+    "text": "Trung bình<br/>hai trục",
+    "x": 714,
+    "y": 113,
+    "w": 197,
+    "h": 42.24
+  },
+  {
+    "page": 14,
+    "text": "Reset state mỗi hàng/cột; chia sẻ trọng số mixer. Trung bình hai hướng và hai trục.",
+    "x": 40,
+    "y": 202,
+    "w": 880,
+    "h": 18.48
+  },
+  {
+    "page": 14,
+    "text": "L = DWConv(F3)     C = Resize(Proj(AxialMamba(Proj(F4))))",
+    "x": 58,
+    "y": 245,
+    "w": 845,
+    "h": 23.76
+  },
+  {
+    "page": 14,
+    "text": "G = sigmoid(Conv1×1([L, C, |L − C|]))",
+    "x": 58,
+    "y": 287,
+    "w": 845,
+    "h": 25.080000000000002
+  },
+  {
+    "page": 14,
+    "text": "F3′ = F3 + α · G · C + β · L",
+    "x": 58,
+    "y": 331,
+    "w": 845,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 14,
+    "text": "hidden = 64; d_state = 16; expand = 2; headdim = 8; α, β khởi tạo 0,01.",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 14,
+    "text": "Nguồn: blocks.py. Một block axial không tương đương tương tác toàn cục mọi cặp pixel; gate chưa được calibration.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 15,
+    "text": "Hàm loss và cơ chế tối ưu",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 15,
+    "text": "14/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 15,
+    "text": "ĐANG HUẤN LUYỆN",
+    "x": 53,
+    "y": 118,
+    "w": 387,
+    "h": 19.8
+  },
+  {
+    "page": 15,
+    "text": "Native loss của YOLO26",
+    "x": 53,
+    "y": 153,
+    "w": 387,
+    "h": 30.360000000000003
+  },
+  {
+    "page": 15,
+    "text": "Giữ criterion và assignment gốc.<br/><br/>Các run LUMEN hiện có:<br/><b>nwd_lambda = 0</b><br/><br/>Không thay kiến trúc và loss cùng lúc khi kiểm chứng.",
+    "x": 53,
+    "y": 208,
+    "w": 387,
+    "h": 157.08
+  },
+  {
+    "page": 15,
+    "text": "ĐÃ CÀI ĐẶT, CHƯA CÓ KẾT QUẢ",
+    "x": 513,
+    "y": 118,
+    "w": 387,
+    "h": 18.48
+  },
+  {
+    "page": 15,
+    "text": "NWD bổ sung (tùy chọn)",
+    "x": 513,
+    "y": 153,
+    "w": 387,
+    "h": 29.040000000000003
+  },
+  {
+    "page": 15,
+    "text": "L_box = L_box,native + λ · L_NWD<br/><br/>d² = Δx² + Δy² + (Δw² + Δh²)/4<br/>NWD = 1 − exp(−d / C)<br/><br/>Positive boxes, đơn vị pixel; C = 12,8.",
+    "x": 513,
+    "y": 208,
+    "w": 387,
+    "h": 134.64000000000001
+  },
+  {
+    "page": 15,
+    "text": "NWD được gắn vào cả hai nhánh loss; chưa có bằng chứng nó cải thiện LUMEN.",
+    "x": 49,
+    "y": 432,
+    "w": 860,
+    "h": 21.12
+  },
+  {
+    "page": 15,
+    "text": "[4] NWD, arXiv:2110.13389. Code: AdditiveNWD/tiny_nwd; implementation có trọng số size/quality và ổn định số.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 16,
+    "text": "Thực nghiệm",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 16,
+    "text": "15/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 16,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 16,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 16,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 16,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 16,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 16,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 16,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 16,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 16,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 16,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 17,
+    "text": "Thiết lập thực nghiệm",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 17,
+    "text": "16/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 17,
+    "text": "Nguồn: configs, manifests và metric provenance. Conf=0,001; NMS IoU=0,70; chốt dữ liệu 02/11/2026, 18:50 (UTC+7).",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 18,
+    "text": "Benchmark các detector trên Bosch test",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 18,
+    "text": "17/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 18,
+    "text": "Mean ± sample std; ba seed. Mamba-YOLO-T hiện đã đủ seed, biến động lớn.",
+    "x": 40,
+    "y": 446,
+    "w": 880,
+    "h": 19.8
+  },
+  {
+    "page": 18,
+    "text": "Nguồn: tính lại từ từng metrics_scorer.json; Mamba-T dùng metrics.json với provenance cùng score_predictions.py.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 19,
+    "text": "LUMEN và đối chứng: validation, seed 0",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 19,
+    "text": "18/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 19,
+    "text": "Nguồn: LUMEN */val_shared/metrics_scorer.json và status.json. n=1: không có error bar hay kết luận ý nghĩa thống kê.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 20,
+    "text": "Phân tích kết quả và giới hạn",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 20,
+    "text": "19/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 20,
+    "text": "-3.14 điểm AP",
+    "x": 53,
+    "y": 120,
+    "w": 380,
+    "h": 43.56
+  },
+  {
+    "page": 20,
+    "text": "LUMEN so với baseline<br/>Tiny AP50, val, seed 0",
+    "x": 53,
+    "y": 175,
+    "w": 380,
+    "h": 47.52
+  },
+  {
+    "page": 20,
+    "text": "+0.16 điểm AP",
+    "x": 513,
+    "y": 120,
+    "w": 385,
+    "h": 43.56
+  },
+  {
+    "page": 20,
+    "text": "CNN control so với baseline<br/>Chưa đủ seed để xác nhận cải thiện",
+    "x": 513,
+    "y": 175,
+    "w": 385,
+    "h": 47.52
+  },
+  {
+    "page": 20,
+    "text": "• Mamba chưa vượt baseline; chưa đạt điều kiện nâng lên 100 epoch.<br/>• Context có ích hay gây nhiễu vẫn là giả thuyết cần ablation.<br/>• GPU chia sẻ: không diễn giải latency thành tốc độ triển khai.<br/>• GFLOPs LUMEN ghi 0 trong export là phép đo không hợp lệ, không phải chi phí bằng 0.",
+    "x": 40,
+    "y": 284,
+    "w": 880,
+    "h": 89.76
+  },
+  {
+    "page": 20,
+    "text": "Nguồn: LUMEN shared metric, efficiency và kế hoạch promotion. Không dùng prediction minh họa khi chưa audit tương thích.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 21,
+    "text": "Kết luận và mở rộng",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 21,
+    "text": "20/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 21,
+    "text": "1",
+    "x": 92,
+    "y": 141,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 21,
+    "text": "Giới thiệu và tổng quan",
+    "x": 145,
+    "y": 140,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 21,
+    "text": "2",
+    "x": 92,
+    "y": 198,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 21,
+    "text": "Đối tượng nghiên cứu",
+    "x": 145,
+    "y": 197,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 21,
+    "text": "3",
+    "x": 92,
+    "y": 255,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 21,
+    "text": "Lý thuyết và phương pháp",
+    "x": 145,
+    "y": 254,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 21,
+    "text": "4",
+    "x": 92,
+    "y": 312,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 21,
+    "text": "Thực nghiệm",
+    "x": 145,
+    "y": 311,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 21,
+    "text": "5",
+    "x": 92,
+    "y": 369,
+    "w": 24,
+    "h": 17.16
+  },
+  {
+    "page": 21,
+    "text": "Kết luận và mở rộng",
+    "x": 145,
+    "y": 368,
+    "w": 710,
+    "h": 27.720000000000002
+  },
+  {
+    "page": 22,
+    "text": "Kết luận",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 22,
+    "text": "21/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 22,
+    "text": "Nguồn: snapshot server 02/11/2026, 18:50 (UTC+7). Không khẳng định SOTA hoặc lợi ích kiến trúc khi chưa có bằng chứng.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 23,
+    "text": "Hướng phát triển và tài liệu tham khảo",
+    "x": 16,
+    "y": 15,
+    "w": 865,
+    "h": 26.400000000000002
+  },
+  {
+    "page": 23,
+    "text": "22/22",
+    "x": 891,
+    "y": 512,
+    "w": 65,
+    "h": 22.44
+  },
+  {
+    "page": 23,
+    "text": "Ưu tiên theo bằng chứng",
+    "x": 35,
+    "y": 85,
+    "w": 890,
+    "h": 29.040000000000003
+  },
+  {
+    "page": 23,
+    "text": "1. Hoàn tất seed 1; kiểm tra độ ổn định của kết quả âm tính.<br/>2. Nếu tín hiệu đủ mạnh: matched control và context intervention.<br/>3. Chỉ thử loss / 100 epoch khi qua gate; sau đó đánh giá ngoài miền.",
+    "x": 40,
+    "y": 130,
+    "w": 875,
+    "h": 71.28
+  },
+  {
+    "page": 23,
+    "text": "[1] Wang et al. Mamba-YOLO (2024). <link href=\"https://arxiv.org/abs/2406.05835\" color=\"#092F5D\">arXiv:2406.05835</link>",
+    "x": 52,
+    "y": 268,
+    "w": 850,
+    "h": 17.82
+  },
+  {
+    "page": 23,
+    "text": "[2] Huang et al. LocalMamba (2024). <link href=\"https://arxiv.org/abs/2403.09338\" color=\"#092F5D\">arXiv:2403.09338</link>",
+    "x": 52,
+    "y": 304,
+    "w": 850,
+    "h": 17.82
+  },
+  {
+    "page": 23,
+    "text": "[3] Yu & Wang. MambaOut (2024 / CVPR 2025). <link href=\"https://arxiv.org/abs/2405.07992\" color=\"#092F5D\">arXiv:2405.07992</link>",
+    "x": 52,
+    "y": 340,
+    "w": 850,
+    "h": 17.82
+  },
+  {
+    "page": 23,
+    "text": "[4] Wang et al. Normalized Gaussian Wasserstein Distance. <link href=\"https://arxiv.org/abs/2110.13389\" color=\"#092F5D\">arXiv:2110.13389</link>",
+    "x": 52,
+    "y": 376,
+    "w": 850,
+    "h": 17.82
+  },
+  {
+    "page": 23,
+    "text": "[5] Akyon et al. SAHI (ICIP 2022). <link href=\"https://arxiv.org/abs/2202.06934\" color=\"#092F5D\">arXiv:2202.06934</link>",
+    "x": 52,
+    "y": 412,
+    "w": 850,
+    "h": 17.82
+  },
+  {
+    "page": 23,
+    "text": "Nguồn dữ liệu nội bộ và hash nằm trong gói mã nguồn báo cáo; đường dẫn paper được nhúng trực tiếp.",
+    "x": 34,
+    "y": 485,
+    "w": 835,
+    "h": 11.616000000000001
+  },
+  {
+    "page": 24,
+    "text": "Cảm ơn thầy và các bạn<br/>đã lắng nghe!",
+    "x": 120,
+    "y": 165,
+    "w": 740,
+    "h": 97.68
+  },
+  {
+    "page": 24,
+    "text": "Dương Quang Huy",
+    "x": 120,
+    "y": 435,
+    "w": 700,
+    "h": 26.400000000000002
+  }
+]

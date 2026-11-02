@@ -1,0 +1,14 @@
+# Phase 6 step 1 decision (summary only, no runs). Three seeds each, 30 epochs, val_seq.
+# Rule fixed before the numbers: dual_kappa2 replaces imgsz1536 only if its 3-seed
+# mean tiny cls AP50 is higher by more than the noise floor with mAP50 not below
+# imgsz1536 - 0.01; otherwise imgsz1536 (no custom loss) is the winner.
+stage: p6_confirm
+reference: imgsz1536
+noise_floor: results/sweeps/noise_floor.json
+include_groups:
+  - "p3b_imgsz:imgsz1536"
+  - "p6_confirm_imgsz1536:imgsz1536"
+  - "p4b_asnwd:dual_kappa2"
+  - "p6_confirm_dual_kappa2:dual_kappa2"
+  - "p2_baseline:b0"
+runs: []

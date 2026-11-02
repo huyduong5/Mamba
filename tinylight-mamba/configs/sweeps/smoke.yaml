@@ -1,0 +1,18 @@
+# CPU smoke of the sweep runner on data/bosch_smoke. Not a result.
+stage: _smoke
+reference: b0
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: data/bosch_smoke/data.yaml
+  epochs: 1
+  batch: 2
+  eval_batch: 2
+  imgsz: 320
+  device: cpu
+  workers: 0
+runs:
+  - name: b0
+  - name: b0_asnwd
+    loss_config: configs/loss/tinylight.yaml
+    loss_set: {kappa: 2.0}
+    set: {optimizer: AdamW, lr0: 0.001}

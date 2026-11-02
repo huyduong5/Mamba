@@ -1,0 +1,7 @@
+# Phase B3 screening, Mamba-YOLO-T (external: trained and scored by scripts/run_mamba_yolo.sh).
+# Used only with --summary to build the leaderboard.
+stage: bl_screen_mamba
+base: {}
+runs:
+  - {name: mamba_t_1280, group: mamba_t_1280, external: true}
+  - {name: mamba_t_1536, group: mamba_t_1536, external: true}

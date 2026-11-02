@@ -1,0 +1,15 @@
+# Phase 6 step 1, top config #1 (tiny cls AP50 0.5595, seed 0 in p3b_imgsz):
+# B0 + imgsz 1536, seeds 1 and 2.
+stage: p6_confirm_imgsz1536
+reference: imgsz1536
+include_groups: ["p3b_imgsz:imgsz1536"]
+base:
+  config: configs/model/b0_tuned.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  train_min_free_mib: 10500
+runs:
+  - {name: imgsz1536_s1, group: imgsz1536, seed: 1}
+  - {name: imgsz1536_s2, group: imgsz1536, seed: 2}

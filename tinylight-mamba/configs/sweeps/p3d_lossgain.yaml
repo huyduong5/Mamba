@@ -1,0 +1,19 @@
+# Phase 3d: loss gains and rare-class weighting. Defaults: box 7.5, cls 0.5, cls_pw 0.
+# cls_pw is Ultralytics' inverse-frequency class weight (weights^cls_pw, mean 1),
+# applied to the classification loss; it targets the rare off/yellow classes.
+stage: p3d_lossgain
+reference: b0
+reference_stage: p2_baseline
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1280
+  seed: 0
+  train_min_free_mib: 7500  # B0 peaks at ~5.8 GB reserved at imgsz 1280, batch 8
+runs:
+  - {name: box10, set: {box: 10.0}}
+  - {name: cls1, set: {cls: 1.0}}
+  - {name: cls_pw05, set: {cls_pw: 0.5}}

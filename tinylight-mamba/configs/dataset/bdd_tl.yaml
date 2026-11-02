@@ -1,0 +1,8 @@
+name: bdd_tl
+data_root: data/bdd_tl
+train_split: train
+val_split: val
+image_size: 1280
+num_classes: 1
+class_names: ["traffic light"]
+notes: "BDD100K traffic-light subset for A6 cross-domain — scripts/prepare_bdd_tl.py"

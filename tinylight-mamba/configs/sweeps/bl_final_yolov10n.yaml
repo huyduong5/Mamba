@@ -1,0 +1,16 @@
+# B4 final arm for yolov10n: imgsz 1536 (chosen on val in B3, results/sweeps/bl_recipes.json),
+# 100 epochs x 3 seeds on train_tune, best.pt on val_seq. Batch 8.
+stage: bl_final_yolov10n
+reference: yolov10n_100ep
+base:
+  config: configs/model/baselines/yolov10n.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 100
+  batch: 8
+  eval_batch: 8
+  imgsz: 1536
+  train_min_free_mib: 10500
+runs:
+  - {name: yolov10n_100ep_s0, group: yolov10n_100ep, seed: 0}
+  - {name: yolov10n_100ep_s1, group: yolov10n_100ep, seed: 1}
+  - {name: yolov10n_100ep_s2, group: yolov10n_100ep, seed: 2}

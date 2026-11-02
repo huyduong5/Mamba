@@ -42,10 +42,54 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 
-import yaml
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
 
-CLASS_MAP = {"off": 0, "green": 1, "red": 2, "yellow": 3}
-IMG_WIDTH, IMG_HEIGHT = 1280, 720
+from tinylight_mamba.data.class_map import (  # noqa: E402
+    DATASETNINJA_MAP,
+    YOLO_NAMES,
+)
+
+CLASS_MAP = DATASETNINJA_MAP
+DEFAULT_WIDTH, DEFAULT_HEIGHT = 1280, 720
+
+# Official BSTLD test set is one consecutive drive (8334 frames @ ~15fps) with
+# images under rgb/test/ — no bag folder in the original release. DatasetNinja
+# also ships empty test ann/meta tags. Use this synthetic id so leakage checks
+# are meaningful (train bags ∩ bstld_test = ∅ by official split).
+BSTLD_TEST_SEQUENCE = "bstld_test"
+
+
+def _sequence_from_tags(tags) -> str:
+    if not tags:
+        return "unknown"
+    first = tags[0]
+    if isinstance(first, dict):
+        return first.get("name") or "unknown"
+    return str(first) if first else "unknown"
+
+
+def resolve_sequence_id(ann_data: dict, meta_path: Path, split: str = "train") -> str:
+    """Prefer ann.tags; if empty, fall back to meta/{stem}.png.json tags.
+
+    For the test split, DatasetNinja has no bag tags; assign BSTLD_TEST_SEQUENCE
+    (official consecutive test drive) instead of leaving 'unknown'.
+    """
+    seq_id = _sequence_from_tags(ann_data.get("tags") or [])
+    if seq_id != "unknown":
+        return seq_id
+    if meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text())
+        except (json.JSONDecodeError, OSError):
+            meta = None
+        if isinstance(meta, dict):
+            seq_id = _sequence_from_tags(meta.get("tags") or [])
+            if seq_id != "unknown":
+                return seq_id
+    if split == "test":
+        return BSTLD_TEST_SEQUENCE
+    return "unknown"
 
 
 def convert_split(input_dir, output_dir, split):
@@ -61,13 +105,14 @@ def convert_split(input_dir, output_dir, split):
 
     if not img_dir.exists():
         print(f"  [SKIP] {img_dir} not found")
-        return 0, 0, 0, defaultdict(set)
+        return 0, 0, 0, defaultdict(set), {"unknown": 0, "tagged": 0}
 
     ann_files = sorted(ann_dir.glob("*.png.json"))
     img_files = {f.stem.replace(".png", ""): f for f in sorted(img_dir.glob("*.png"))}
 
     converted, skipped, empty = 0, 0, 0
     sequences = defaultdict(set)
+    tag_stats = {"unknown": 0, "tagged": 0}
 
     for ann_path in ann_files:
         stem = ann_path.name.replace(".png.json", "")
@@ -79,16 +124,22 @@ def convert_split(input_dir, output_dir, split):
         try:
             with open(ann_path) as f:
                 data = json.load(f)
-        except (json.JSONDecodeError, Exception) as e:
+        except (json.JSONDecodeError, Exception):
             skipped += 1
             continue
 
-        seq_id = "unknown"
-        tags = data.get("tags", [])
-        if tags:
-            seq_id = tags[0].get("name", "unknown")
+        meta_path = meta_dir / f"{stem}.png.json"
+        seq_id = resolve_sequence_id(data, meta_path, split=split)
+        if seq_id == "unknown":
+            tag_stats["unknown"] += 1
+        else:
+            tag_stats["tagged"] += 1
 
         sequences[split].add(seq_id)
+
+        size = data.get("size") or {}
+        img_w = int(size.get("width") or DEFAULT_WIDTH)
+        img_h = int(size.get("height") or DEFAULT_HEIGHT)
 
         objects = data.get("objects", [])
         if not objects:
@@ -121,10 +172,10 @@ def convert_split(input_dir, output_dir, split):
                 if y1 > y2:
                     y1, y2 = y2, y1
 
-            x_center = ((x1 + x2) / 2) / IMG_WIDTH
-            y_center = ((y1 + y2) / 2) / IMG_HEIGHT
-            width = (x2 - x1) / IMG_WIDTH
-            height = (y2 - y1) / IMG_HEIGHT
+            x_center = ((x1 + x2) / 2) / img_w
+            y_center = ((y1 + y2) / 2) / img_h
+            width = (x2 - x1) / img_w
+            height = (y2 - y1) / img_h
 
             x_center = max(0.0, min(1.0, x_center))
             y_center = max(0.0, min(1.0, y_center))
@@ -148,7 +199,7 @@ def convert_split(input_dir, output_dir, split):
             shutil.copy2(img_path, dst)
         converted += 1
 
-    return converted, skipped, empty, sequences
+    return converted, skipped, empty, sequences, tag_stats
 
 
 def verify_integrity(output_dir):
@@ -197,18 +248,20 @@ def main():
 
     print(f"Input:  {input_dir}")
     print(f"Output: {output_dir}")
-    print(f"Image size: {IMG_WIDTH}×{IMG_HEIGHT}")
-    print(f"Classes: {list(CLASS_MAP.keys())} → {list(CLASS_MAP.values())}")
+    print(f"Default size fallback: {DEFAULT_WIDTH}×{DEFAULT_HEIGHT}")
+    print(f"Classes: {YOLO_NAMES} → {[CLASS_MAP[n] for n in YOLO_NAMES]}")
     print()
 
     all_sequences = {}
-    total_imgs, total_anns = 0, 0
+    all_tag_stats = {}
+    total_imgs = 0
 
     for split in ["train", "test"]:
         print(f"[{split}]")
-        converted, skipped, empty, sequences = convert_split(
+        converted, skipped, empty, sequences, tag_stats = convert_split(
             input_dir, output_dir, split
         )
+        all_tag_stats[split] = tag_stats
 
         for s, seqs in sequences.items():
             if s not in all_sequences:
@@ -219,20 +272,38 @@ def main():
         print(f"  Empty (no objects): {empty}")
         print(f"  Skipped (error/no img): {skipped}")
         print(f"  Sequences: {len(sequences.get(split, set()))}")
+        print(f"  Tagged / unknown: {tag_stats['tagged']} / {tag_stats['unknown']}")
         total_imgs += converted
-        total_anns += converted - empty
 
     train_seqs = all_sequences.get("train", set())
     test_seqs = all_sequences.get("test", set())
     overlap = train_seqs & test_seqs
+    # "unknown" alone does not prove leakage; ignore unknown∩unknown
+    real_overlap = {s for s in overlap if s != "unknown"}
 
+    test_only_unknown = test_seqs <= {"unknown"}
+    used_synthetic_test = BSTLD_TEST_SEQUENCE in test_seqs
     sequence_info = {
         "train_sequences": sorted(train_seqs),
         "test_sequences": sorted(test_seqs),
         "train_count": len(train_seqs),
         "test_count": len(test_seqs),
-        "has_leakage": len(overlap) > 0,
-        "overlap_sequences": sorted(overlap) if overlap else [],
+        "has_leakage": len(real_overlap) > 0,
+        "overlap_sequences": sorted(real_overlap) if real_overlap else [],
+        "tag_coverage": all_tag_stats,
+        "test_sequences_unresolved": test_only_unknown,
+        "test_sequence_synthetic": used_synthetic_test,
+        "note": (
+            "DatasetNinja test ann/meta bag tags are empty; assigned synthetic sequence "
+            f"'{BSTLD_TEST_SEQUENCE}' for the official consecutive BSTLD test drive "
+            "(rgb/test/, 8334 frames). Train bag tags come from ann.tags."
+            if used_synthetic_test
+            else (
+                "Test sequences unresolved (all unknown)."
+                if test_only_unknown
+                else "Test sequence tags resolved via ann or meta fallback."
+            )
+        ),
     }
 
     seq_path = output_dir / "sequence_splits.json"
@@ -240,10 +311,14 @@ def main():
     print(f"\nSequence info → {seq_path}")
     print(f"Train seqs: {len(train_seqs)}, Test seqs: {len(test_seqs)}")
 
-    if overlap:
-        print(f" LEAKAGE DETECTED! Overlapping: {list(overlap)}")
+    if real_overlap:
+        print(f" LEAKAGE DETECTED! Overlapping: {list(real_overlap)}")
+    elif test_only_unknown:
+        print(" NO REAL SEQUENCE LEAKAGE CHECK — test tags unresolved (all unknown)")
     else:
         print(" NO LEAKAGE — train/test sequences are disjoint")
+        if used_synthetic_test:
+            print(f"  (test sequence id = '{BSTLD_TEST_SEQUENCE}' — official consecutive test set)")
 
     integrity_errors = verify_integrity(output_dir)
     if integrity_errors:
@@ -253,16 +328,16 @@ def main():
     else:
         print(" Integrity check PASSED")
 
-    data_yaml = {
-        "path": str(output_dir.resolve()),
-        "train": "images/train",
-        "val": "images/test",
-        "nc": 4,
-        "names": {0: "off", 1: "green", 2: "red", 3: "yellow"},
-    }
+    # Write data.yaml with quoted class names (`off` must not become YAML false).
     yaml_path = output_dir / "data.yaml"
-    with open(yaml_path, "w") as f:
-        yaml.dump(data_yaml, f, default_flow_style=False, sort_keys=False)
+    names_lines = "\n".join(f"  {i}: '{n}'" for i, n in enumerate(YOLO_NAMES))
+    yaml_path.write_text(
+        f"path: {output_dir.resolve()}\n"
+        f"train: images/train\n"
+        f"val: images/test\n"
+        f"nc: {len(YOLO_NAMES)}\n"
+        f"names:\n{names_lines}\n"
+    )
     print(f"\nData YAML → {yaml_path}")
 
     n_train = len(list((output_dir / "images" / "train").glob("*.png")))

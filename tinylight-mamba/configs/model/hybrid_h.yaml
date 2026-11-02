@@ -1,0 +1,25 @@
+# TinyLight-Mamba-H — hybrid stack (Phase 5E)
+# NOT an alias of B5: ShallowSSG(P2+P3) + LocalSSG(P3) + NeckVSS(P4) + DynamicRF→SPPF
+# Run id must differ from b5_*; see CHANGELOG hybrid_h definition.
+model:
+  name: hybrid_h
+  scale: p2
+  scales: [p2, p3]
+  gate_module: hybrid_h
+  scan_strategy: cross_scan
+  merge_mode: conv1d
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  local_scale: p3
+  local_ratio: 0.5
+  use_neck_vss: true
+  neck_scale: p4
+  neck_scan: cross_scan
+  use_dynamic_rf: true
+  kernels: [5, 9, 13]
+  loss: tinylight
+
+train:
+  epochs: 100
+  batch_size: 8

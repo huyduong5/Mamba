@@ -1,0 +1,11 @@
+# LGHVSS GMSPPF only: DynamicRF kernels 5/9/13 in front of SPPF.
+# Stock YOLO26n, no SSG. Capacity may exceed ±5% of B0; that blocks a "win".
+model:
+  name: gmsppf
+  gate_module: dynamic_rf
+  base: yolo26n
+  kernels: [5, 9, 13]
+
+train:
+  epochs: 30
+  batch_size: 8

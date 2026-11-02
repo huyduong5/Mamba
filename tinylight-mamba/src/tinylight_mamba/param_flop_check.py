@@ -114,7 +114,8 @@ def run_check(scale="p3", channels=None, d_state=64, d_conv=4, expand=2):
         dict with report
     """
     if channels is None:
-        channels = {"p2": 64, "p3": 128, "p4": 256, "p5": 512}.get(scale, 256)
+        # YOLO26n channel map (must match registry.SCALE_CHANNELS_NANO)
+        channels = {"p2": 64, "p3": 128, "p4": 128, "p5": 256}.get(scale, 64)
 
     from tinylight_mamba.modules.ssg import SelectiveScanGate
 
@@ -157,7 +158,7 @@ def main():
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
     results = {}
-    for scale, channels in [("p2", 64), ("p3", 128), ("p4", 256), ("p5", 512)]:
+    for scale, channels in [("p2", 64), ("p3", 64), ("p4", 128), ("p5", 256)]:
         report = run_check(scale=scale, channels=channels)
         results[scale] = report
 

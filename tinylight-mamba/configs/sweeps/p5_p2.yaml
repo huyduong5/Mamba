@@ -1,0 +1,19 @@
+# Phase 5: off-path SSG at P2 against the same P2 head without a gate, both with COCO
+# transfer, on the Phase 3 recipe (imgsz 1536). At batch 8 the P2 head needs ~18 GB at
+# 1536, more than the shared GPU had free for hours; both runs use batch 4 (Ultralytics
+# accumulates to nbs=64, so the effective batch is unchanged). Protocol deviation vs the
+# batch-8 B0 runs; the offpath_p2 vs p2_control comparison is like for like.
+stage: p5_p2
+reference: p2_control
+noise_floor: results/sweeps/noise_floor.json
+base:
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 4
+  eval_batch: 4
+  imgsz: 1536
+  seed: 0
+  train_min_free_mib: 11000
+runs:
+  - {name: p2_control, config: configs/model/yolo26n_p2_control.yaml}
+  - {name: offpath_p2, config: models/offpath_p2/config.yaml}

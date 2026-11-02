@@ -1,0 +1,17 @@
+# Phase 6 step 1, top config #2 (tiny cls AP50 0.5518, seed 0 in p4b_asnwd):
+# B0 + imgsz 1536 + dual box loss with kappa 2.0, seeds 1 and 2.
+stage: p6_confirm_dual_kappa2
+reference: dual_kappa2
+include_groups: ["p4b_asnwd:dual_kappa2"]
+base:
+  config: configs/model/b0_tuned.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  train_min_free_mib: 10500
+  loss_config: configs/loss/tinylight.yaml
+  loss_set: {box_type: dual, kappa: 2.0}
+runs:
+  - {name: dual_kappa2_s1, group: dual_kappa2, seed: 1}
+  - {name: dual_kappa2_s2, group: dual_kappa2, seed: 2}

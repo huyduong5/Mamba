@@ -1,0 +1,20 @@
+# Conda environment for TinyLight-Mamba
+# Local (no GPU): create this env, then pip install CPU torch + project
+# Sol1 (GPU): after create, install CUDA torch + mamba-ssm via scripts/setup_env.sh
+name: tinylight-mamba
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pyyaml
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - pillow
+  - pytest
+  - pip:
+      - opencv-python>=4.8
+      - ultralytics>=8.3.0

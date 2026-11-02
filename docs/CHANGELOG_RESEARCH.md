@@ -5,6 +5,63 @@
 
 ---
 
+## [2026-10-12] AS-NWD loss + hybrid_h stack + metrics ap_by_bucket — Approved
+
+- **Mục thay đổi**: Loss P6, kiến trúc P5E hybrid, evaluate metrics schema.
+- **Trước**: NWD skeleton chưa hook train; `hybrid_h` ≈ B5 shallow; `ap_by_bucket` hardcode 0; NeckVSS/DynamicRF chưa vào registry.
+- **Sau**:
+  1. **AS-NWD**: \(C=\mathrm{clip}(\kappa\sqrt{wh},C_{min},C_{max})\) + optional dual InnerIoU; spec `docs/LOSS_ASNWD.md`; `train.py --loss-config` / `model.loss: tinylight` gọi `apply_tinylight_loss_overrides` (criterion bbox patch khi Ultralytics API cho phép).
+  2. **hybrid_h**: ShallowSSG(P2+P3) + LocalSSG(P3) + NeckVSS(P4) + DynamicRF→SPPF; YAML/registry tách khỏi `b5_shallow_ssg`.
+  3. **Metrics**: `evaluate.py` tính `ap_by_bucket` thật, efficiency timing, `--context-transform`, `--extra-eval`.
+  4. **A6**: LISA nc=3 / S2TLD nc=4 + `harmonize_to_bosch`; secondary smoke gated by audit JSON `pass=true`.
+- **Lý do**: Kế hoạch Label→Metric→Arch→Loss; tiêu chí (a) cần bucket AP; không claim TinyLight loss khi chỉ set hyp.
+- **Ảnh hưởng đến kết quả đã có**: không đổi Bosch class id; B0 đang train vẫn hợp lệ. Run hybrid/loss phải dùng output-dir mới.
+- **Trạng thái**: **Approved 2026-10-12**.
+
+---
+
+## [2026-10-12] LISA / S2TLD label contracts — Approved
+
+- **Mục thay đổi**: Dataset contracts cho A6.
+- **Trước**: LISA config nc=6 vs Roboflow export nc=3; S2TLD raw VOC chưa YOLO.
+- **Sau**: LISA SoT khoá **nc=3 go/stop/warning** (`LABEL_AUDIT_LISA.md`); S2TLD `prepare_s2tld.py` → Bosch-aligned 4-class, `wait_on→yellow` (`LABEL_AUDIT_S2TLD.md`); `class_map.harmonize_to_bosch`.
+- **Lý do**: Tránh metric vô nghĩa khi so LISA id với Bosch id.
+- **Ảnh hưởng**: không đụng Bosch SoT / checkpoint đang train.
+- **Trạng thái**: **Approved 2026-10-12**.
+
+---
+
+## [2026-10-12] Bosch label contract locked (DatasetNinja / YOLO SoT) — Approved
+
+- **Mục thay đổi**: Class ID / `data.yaml` names cho Bosch BSTLD (Ultralytics train path).
+- **Trước**: Hai bảng song song — `prepare_bosch.py` lowercase (`off/green/red/yellow`) vs legacy PascalCase + directional trong `annotation_normalize.py` / `bosch_dataset.py` / `configs/dataset/bosch.yaml` `class_mapping` (dễ hiểu nhầm là Ultralytics names).
+- **Sau**:
+  1. SoT khoá: `0=off, 1=green, 2=red, 3=yellow` trong `tinylight_mamba/data/class_map.py`.
+  2. Production train chỉ tin `data/bosch/data.yaml` + `labels/*.txt`.
+  3. `BSTLD_ORIGINAL_MAP` / `legacy_bstld_yaml_mapping` chỉ cho loader YAML Bosch gốc — **không** dùng cho DatasetNinja / Ultralytics.
+  4. Audit tự động: `scripts/audit_bosch_labels.py` (+ gate trong smoke/sol1 train).
+- **Lý do**: Audit 2026-10-12 xác nhận histogram + tọa độ YOLO khớp DatasetNinja 1:1; cần đóng băng contract trước khi tin mAP sol1.
+- **Ảnh hưởng đến kết quả đã có**: không đổi thứ tự class — checkpoint đang train trên sol1 vẫn tương thích.
+- **Trạng thái**: **Approved 2026-10-12**. Chi tiết: `docs/LABEL_AUDIT_BOSCH.md`.
+
+---
+
+## [2026-10-12] Scope expansion P5–P7 — Approved (roadmap TinyLight-Mamba)
+
+- **Mục thay đổi**: Research Contract mở rộng sau core evidence B0–B4; thêm multi-dataset, architecture layers, custom loss.
+- **Trước (v4)**: Bosch-only core; một SSG gate; không custom loss; A6 BLOCKED đến khi có dataset 2.
+- **Sau**:
+  1. **Datasets**: Bosch vẫn core; thêm LISA/S²TLD + BDD100K-TL subset cho A6; VisDrone/AI-TOD chỉ stress multi-scale (tách metric).
+  2. **Architecture layers (P5)**: sau Phase 4 go/no-go — SS2D/cross_scan → ShallowSSG(P2+P3) → LocalSSG → optional neck VSS → hybrid `TinyLight-Mamba-H`.
+  3. **Loss (P6)**: composite `L_TinyLight` = NWD/InnerIoU + VFL + DFL + size-aware weighting; ablation từng thành phần.
+  4. **Deploy**: production `.py` (anti-fuse layer wrap) + sol1 Linux server scripts.
+  5. **Docs**: rename research plan → `TinyLight_Mamba_Research_Plan.md`; archive meta-reviews.
+- **Lý do**: roadmap Cleanup → Server → kiến trúc hoàn chỉnh; vẫn giữ matched-capacity + criteria (a)–(e) cho core; mở rộng có kiểm soát từng lớp.
+- **Ảnh hưởng đến kết quả đã có**: không — chưa có Research-Done runs.
+- **Trạng thái**: **Approved 2026-10-12**.
+
+---
+
 ## [2026-08-09] v4 Research Restructure — Approved (research audit bởi chuyên gia CV)
 
 - **Mục thay đổi**: Toàn bộ Research Contract (PROJECT_SPEC Mục 5, semua Mục) + Implementation Plan
@@ -45,3 +102,13 @@
 - **Lý do**: ...
 - **Ảnh hưởng đến kết quả đã có**: <cần chạy lại run nào không, hay không ảnh hưởng>
 - **Trạng thái**: <Proposed, not yet approved | Approved YYYY-MM-DD bởi <ai> | Rejected — lý do>
+
+
+## 2026-10-31 — Complete Mamba-YOLO-T seed coverage (user requested)
+
+User explicitly requested completion of missing models on both sol1 GPUs. Overrides the 2026-10-24 budget decision to stop Mamba-YOLO-T at one seed. Added detached workers for existing final runs seed 1 and 2, same 100 epochs / 1536 / batch 2 / random initialization as seed 0. Workers wait for idle GPUs, then train, score val and test, and refresh the baseline table. At launch both are WAITING_FOR_GPU; no new results claimed. Existing successful runs and checkpoints preserved. Snapshot: `results/sol1_20261031/`.
+
+
+### Cập nhật 2026-10-31 22:12 (giờ Việt Nam)
+
+Theo yêu cầu chạy ngay khi còn VRAM, đã bỏ điều kiện GPU rảnh hoàn toàn, dùng ngưỡng 11.000 MiB trống như launcher Mamba hiện có, batch 2. Hai worker đã chuyển RUNNING: GPU0 seed1 worker PID454542, train PID455347; GPU1 seed2 worker PID454543, train PID455341. Giữ nguyên các tiến trình PAR. Thông tin WAITING_FOR_GPU trước đó là trạng thái lịch sử.

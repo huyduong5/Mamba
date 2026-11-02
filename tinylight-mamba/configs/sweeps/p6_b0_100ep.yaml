@@ -1,0 +1,15 @@
+# Phase 6 control arm: B0 default recipe, 100 epochs, 3 seeds, on train_tune.
+# best.pt is selected on val_seq. Test is evaluated once, later, by scripts/final_test.sh.
+stage: p6_b0_100ep
+reference: b0_100ep
+base:
+  config: configs/model/b0_yolo26.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 100
+  batch: 8
+  imgsz: 1280
+  train_min_free_mib: 7500
+runs:
+  - {name: b0_100ep_s0, group: b0_100ep, seed: 0}
+  - {name: b0_100ep_s1, group: b0_100ep, seed: 1}
+  - {name: b0_100ep_s2, group: b0_100ep, seed: 2}

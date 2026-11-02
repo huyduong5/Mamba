@@ -1,0 +1,11 @@
+model:
+  name: b3_ssg
+  scale: p3
+  scan_strategy: row_major
+  d_state: 64
+  d_conv: 4
+  expand: 2
+  merge_mode: conv1d
+train:
+  epochs: 100
+  batch_size: 8

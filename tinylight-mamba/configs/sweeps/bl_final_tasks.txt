@@ -1,0 +1,10 @@
+# B4 runs not yet started on 2026-10-25 (GPU1 was full for ~22 h). Claimed by
+# scripts/claim_worker.sh on whichever GPU has the memory. <stage> <run> <min_free_mib>
+bl_final_yolov10n yolov10n_100ep_s0 10500
+bl_final_yolov10n yolov10n_100ep_s1 10500
+bl_final_yolov10n yolov10n_100ep_s2 10500
+bl_final_yolo12n yolo12n_100ep_s0 9000
+bl_final_yolo12n yolo12n_100ep_s1 9000
+bl_final_yolo12n yolo12n_100ep_s2 9000
+bl_final_yolo11n yolo11n_100ep_s1 7200
+bl_final_yolo11n yolo11n_100ep_s2 7200

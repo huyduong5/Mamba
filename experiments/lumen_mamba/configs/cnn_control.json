@@ -1,0 +1,6 @@
+{
+  "base": "yolo26n",
+  "backend": "cnn_control",
+  "hidden": 64,
+  "nwd_lambda": 0
+}

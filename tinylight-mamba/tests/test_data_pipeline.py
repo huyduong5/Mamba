@@ -66,6 +66,22 @@ class TestPrepareBosch:
         ])
         make_sample("test", "img_t02", "seq_palo_alto_1", [])
 
+        # Meta-fallback: ann.tags empty, sequence only in meta/
+        stem = "img_meta_only"
+        img = np.random.randint(0, 255, (720, 1280, 3), dtype=np.uint8)
+        cv2.imwrite(str(ds / "test" / "img" / f"{stem}.png"), img)
+        (ds / "test" / "ann" / f"{stem}.png.json").write_text(json.dumps({
+            "tags": [],
+            "size": {"height": 720, "width": 1280},
+            "objects": [
+                {"classTitle": "off", "geometryType": "rectangle",
+                 "points": {"exterior": [[10, 10], [20, 30]], "interior": []}},
+            ],
+        }))
+        (ds / "test" / "meta" / f"{stem}.png.json").write_text(json.dumps({
+            "tags": [{"name": "seq_from_meta"}],
+        }))
+
         return ds
 
     def test_conversion(self, mock_dataset, tmp_path):
@@ -148,9 +164,68 @@ class TestPrepareBosch:
         seq_info = json.loads((output / "sequence_splits.json").read_text())
         assert not seq_info["has_leakage"]
         assert seq_info["train_count"] == 2
-        assert seq_info["test_count"] == 1
+        assert seq_info["test_count"] == 2  # seq_palo_alto_1 + seq_from_meta
         assert "seq_california_1" in seq_info["train_sequences"]
         assert "seq_palo_alto_1" in seq_info["test_sequences"]
+        assert "seq_from_meta" in seq_info["test_sequences"]
+        assert seq_info["tag_coverage"]["test"]["tagged"] >= 1
+        assert "unknown" not in seq_info["test_sequences"]
+
+    def test_meta_fallback_sequence(self, mock_dataset, tmp_path):
+        """ann.tags empty → sequence taken from meta/{stem}.png.json."""
+        output = tmp_path / "output_meta"
+        import subprocess, sys
+        result = subprocess.run(
+            [sys.executable, "scripts/prepare_bosch.py",
+             "--input", str(mock_dataset), "--output", str(output)],
+            capture_output=True, text=True,
+            cwd=str(Path(__file__).parent.parent),
+        )
+        assert result.returncode == 0
+        seq_info = json.loads((output / "sequence_splits.json").read_text())
+        assert "seq_from_meta" in seq_info["test_sequences"]
+        assert not seq_info.get("test_sequences_unresolved", True)
+
+    def test_synthetic_bstld_test_sequence(self, tmp_path):
+        """Empty test tags → bstld_test (not unknown) for official consecutive test set."""
+        ds = tmp_path / "mock_empty_tags"
+        for split in ["train", "test"]:
+            (ds / split / "img").mkdir(parents=True)
+            (ds / split / "ann").mkdir(parents=True)
+            (ds / split / "meta").mkdir(parents=True)
+
+        img = np.random.randint(0, 255, (720, 1280, 3), dtype=np.uint8)
+        cv2.imwrite(str(ds / "train" / "img" / "tr.png"), img)
+        (ds / "train" / "ann" / "tr.png.json").write_text(json.dumps({
+            "tags": [{"name": "train_bag_a"}],
+            "size": {"height": 720, "width": 1280},
+            "objects": [],
+        }))
+        (ds / "train" / "meta" / "tr.png.json").write_text("{}")
+
+        cv2.imwrite(str(ds / "test" / "img" / "te.png"), img)
+        (ds / "test" / "ann" / "te.png.json").write_text(json.dumps({
+            "tags": [],
+            "size": {"height": 720, "width": 1280},
+            "objects": [],
+        }))
+        (ds / "test" / "meta" / "te.png.json").write_text("{}")
+
+        output = tmp_path / "out_synth"
+        import subprocess, sys
+        result = subprocess.run(
+            [sys.executable, "scripts/prepare_bosch.py",
+             "--input", str(ds), "--output", str(output)],
+            capture_output=True, text=True,
+            cwd=str(Path(__file__).parent.parent),
+        )
+        assert result.returncode == 0, result.stderr
+        seq_info = json.loads((output / "sequence_splits.json").read_text())
+        assert seq_info["test_sequences"] == ["bstld_test"]
+        assert "unknown" not in seq_info["test_sequences"]
+        assert not seq_info["has_leakage"]
+        assert seq_info.get("test_sequence_synthetic") is True
+        assert not seq_info.get("test_sequences_unresolved")
 
 
 class TestLabelNormalization:

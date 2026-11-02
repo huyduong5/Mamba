@@ -1,0 +1,18 @@
+# ScopeMamba-style off-path SSG at P2 (stride 4) on YOLO26n-p2.
+# Residual is inside SelectiveScanGate: y = x + sigmoid(g) * SS2D(x), g init -4.
+# Not a stack with neck or DynamicRF.
+model:
+  name: offpath_p2
+  gate_module: ssg
+  base: yolo26n-p2
+  pretrained: yolo26n.pt  # copy matching backbone/neck layers; B0 starts from COCO too
+  scale: p2
+  scan_strategy: row_major
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  gate_init_value: -4.0
+
+train:
+  epochs: 30
+  batch_size: 8

@@ -1,0 +1,15 @@
+# LGHVSS neck VSS, one block, on YOLO26n backbone P4 (stride 16).
+# Train only after shallow_lgh or gmsppf raises tiny AP50 by >= 2.0 points.
+model:
+  name: sevss_neck
+  gate_module: neck_vss
+  base: yolo26n
+  scale: p4
+  scan_strategy: cross_scan
+  d_state: 16
+  d_conv: 4
+  expand: 2
+
+train:
+  epochs: 30
+  batch_size: 8

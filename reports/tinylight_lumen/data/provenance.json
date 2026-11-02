@@ -1,0 +1,15 @@
+{
+  "template": "Slide (6).pdf",
+  "snapshot_time": "2026-11-02T18:50:27.129672+07:00",
+  "hashes": {
+    "reports/tinylight_lumen/build_report.py": "a08c8d31c4da513ba72df4d69a4c8ac6ea4a28abd94587ba6180df2a9f5e40e7",
+    "reports/tinylight_lumen/data/server_snapshot.json": "31d4ddda3e2f8881217c956d76d38cdc2205ef0c466ce65f05305d2d3416ecde",
+    "reports/tinylight_lumen/data/source_code/model.py": "c09de04e9c55ab2cc09591527e149344c65b3d97bf2b02fc49cae1163e74215d",
+    "reports/tinylight_lumen/data/source_code/size_bucket.py": "a5b03b66d24670419a95baedd5908b86783d87235f213f96207071d50d60290a",
+    "reports/tinylight_lumen/data/source_code/blocks.py": "d88e6a18a73199951549ca0f54248224303055c8b091838054210973a85f76af",
+    "reports/tinylight_lumen/data/source_code/score_predictions.py": "a65d041080db183f7c08bc511eb49d725e2db429bceaa579a64dc9c21f50b985",
+    "reports/tinylight_lumen/data/source_code/ap_by_bucket.py": "762a1e9915e3ab00a27dd98b80d393f27299a3fa5795ddb9c733f09622cab3f7",
+    "Slide (6).pdf": "65d57cf5465f00f20c752123cb408d87a80964541dede76d800bebb1eec8077f"
+  },
+  "report_scope": "read-only server data collection; no model, training, or test changes"
+}

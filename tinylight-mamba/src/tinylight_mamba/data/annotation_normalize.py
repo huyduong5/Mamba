@@ -1,16 +1,21 @@
-BSTLD_CLASS_MAPPING = {
-    "Green": 1, "Red": 2, "Yellow": 3,
-    "GreenLeft": 1, "GreenRight": 1, "GreenStraight": 1,
-    "GreenStraightLeft": 1, "GreenStraightRight": 1,
-    "RedLeft": 2, "RedRight": 2, "RedStraight": 2,
-    "RedStraightLeft": 2, "off": 0,
-}
+"""Legacy class-name helpers for original Bosch YAML labels.
 
-ID_TO_NAME = {0: "off", 1: "green", 2: "red", 3: "yellow"}
+Not used by Ultralytics train (which reads data/bosch/data.yaml + YOLO txt).
+For DatasetNinja / YOLO SoT mapping see class_map.DATASETNINJA_MAP.
+"""
+
+from tinylight_mamba.data.class_map import (
+    BSTLD_ORIGINAL_MAP,
+    ID_TO_NAME,
+    normalize_bstld_original,
+)
+
+# Back-compat aliases
+BSTLD_CLASS_MAPPING = BSTLD_ORIGINAL_MAP
 
 
 def normalize_class(cls_name):
-    return BSTLD_CLASS_MAPPING.get(cls_name, -1)
+    return normalize_bstld_original(cls_name)
 
 
 def class_id_to_name(cls_id):

@@ -1,0 +1,6 @@
+name: visdrone
+data_root: data/visdrone
+train_split: train
+val_split: val
+image_size: 1280
+notes: "Optional small-object stress set — do NOT mix into core Bosch metrics"

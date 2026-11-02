@@ -1,0 +1,14 @@
+# B4 final arm for mamba_t: imgsz 1536 (chosen on val in B3, results/sweeps/bl_recipes.json),
+# 100 epochs x 3 seeds on train_tune, best.pt on val_seq. Batch 2.
+stage: bl_final_mamba_t
+reference: mamba_t_100ep
+base:
+  external: true
+  imgsz: 1536
+  batch: 2
+runs:
+  # One seed only (decision 2026-10-24): ~29 h per seed at batch 2; the gap to the YOLO
+  # baselines in screening is ~10x the noise floor. s1/s2 are listed but not trained.
+  - {name: mamba_t_100ep_s0, group: mamba_t_100ep, seed: 0}
+  - {name: mamba_t_100ep_s1, group: mamba_t_100ep, seed: 1}
+  - {name: mamba_t_100ep_s2, group: mamba_t_100ep, seed: 2}

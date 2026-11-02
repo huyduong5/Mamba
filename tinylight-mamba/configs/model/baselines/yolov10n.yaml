@@ -1,0 +1,10 @@
+# Baseline: Ultralytics yolov10n, official COCO weights, no TinyLight gate.
+# Trained with the same protocol as YOLO26n (train_tune / val_seq, default hyperparameters).
+model:
+  name: yolov10n
+  gate_module: none
+  weights: yolov10n.pt
+
+train:
+  epochs: 30
+  batch_size: 8

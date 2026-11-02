@@ -1,0 +1,17 @@
+# B1 memory probe: 1 epoch on 5% of train_tune at imgsz 1536, batch 8, to size
+# train_min_free_mib for the screening and final runs. Not a result.
+stage: _bl_memprobe
+base:
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 1
+  batch: 8
+  imgsz: 1536
+  fraction: 0.05
+  train_min_free_mib: 8000
+  train_only: true  # only GPU_mem from the train log is needed
+runs:
+  - {name: yolov8n, config: configs/model/baselines/yolov8n.yaml}
+  - {name: yolov9t, config: configs/model/baselines/yolov9t.yaml}
+  - {name: yolov10n, config: configs/model/baselines/yolov10n.yaml}
+  - {name: yolo11n, config: configs/model/baselines/yolo11n.yaml}
+  - {name: yolo12n, config: configs/model/baselines/yolo12n.yaml}

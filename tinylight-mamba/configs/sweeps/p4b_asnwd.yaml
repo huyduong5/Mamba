@@ -1,0 +1,23 @@
+# Phase 4b: AS-NWD knobs on the best 4a box loss (dual: AS-NWD + Inner-IoU, tiny AP75
+# 0.2089). One change per run from configs/loss/tinylight.yaml (kappa 1.5, C_min 4,
+# alpha 0.5). Reference stays the Phase 3 recipe without a TinyLight loss.
+stage: p4b_asnwd
+objective: tiny_cls75
+reference: imgsz1536
+reference_stage: p3b_imgsz
+noise_floor: results/sweeps/noise_floor.json
+base:
+  config: configs/model/b0_tuned.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 30
+  batch: 8
+  imgsz: 1536
+  seed: 0
+  train_min_free_mib: 10500
+  loss_config: configs/loss/tinylight.yaml
+  loss_set: {box_type: dual}
+runs:
+  - {name: dual_kappa1, loss_set: {kappa: 1.0}}
+  - {name: dual_kappa2, loss_set: {kappa: 2.0}}
+  - {name: dual_cmin2, loss_set: {C_min: 2.0}}
+  - {name: dual_alpha0, loss_set: {alpha: 0.0}}

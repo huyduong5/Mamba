@@ -1,0 +1,13 @@
+# NeckVSS-only ablation (Phase 5D) — inject SSG enrichment at P4
+model:
+  name: neck_vss
+  scale: p4
+  gate_module: neck_vss
+  scan_strategy: cross_scan
+  d_state: 64
+  d_conv: 4
+  expand: 2
+
+train:
+  epochs: 100
+  batch_size: 8

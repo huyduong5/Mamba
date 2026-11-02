@@ -1,0 +1,22 @@
+# L_TinyLight / AS-NWD defaults (Phase 4)
+loss:
+  name: tinylight
+  lambda_box: 7.5
+  lambda_cls: 0.5
+  lambda_dfl: 1.5
+  lambda_size: 1.0
+  lambda_ctx: 0.0
+  box_type: as_nwd  # nwd | as_nwd | dual | inner_iou | ciou
+  a_ref: 256.0
+  alpha: 0.5
+  nwd_c: 12.8
+  # AS-NWD: C = clip(κ · sqrt(w·h), C_min, C_max)
+  kappa: 1.5
+  C_min: 4.0
+  C_max: 32.0
+  beta_tiny: 0.8
+  beta_other: 0.5
+  tiny_area: 256.0
+  vfl_alpha: 0.75
+  vfl_gamma: 2.0
+  inner_ratio: 0.7

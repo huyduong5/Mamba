@@ -1,0 +1,16 @@
+# B4 final arm for yolo12n: imgsz 1536 (chosen on val in B3, results/sweeps/bl_recipes.json),
+# 100 epochs x 3 seeds on train_tune, best.pt on val_seq. Batch 4.
+stage: bl_final_yolo12n
+reference: yolo12n_100ep
+base:
+  config: configs/model/baselines/yolo12n.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 100
+  batch: 4
+  eval_batch: 4
+  imgsz: 1536
+  train_min_free_mib: 13000  # 12.2 GB peak at 1536 batch 4 (bl_screen_c)
+runs:
+  - {name: yolo12n_100ep_s0, group: yolo12n_100ep, seed: 0}
+  - {name: yolo12n_100ep_s1, group: yolo12n_100ep, seed: 1}
+  - {name: yolo12n_100ep_s2, group: yolo12n_100ep, seed: 2}

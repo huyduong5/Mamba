@@ -1,0 +1,16 @@
+# Phase 6 final arm: winner of p6_confirm (B0 + imgsz 1536, no custom loss),
+# 100 epochs, 3 seeds, on train_tune; best.pt selected on val_seq.
+# Test is evaluated once, later, by scripts/final_test.py together with p6_b0_100ep.
+stage: p6_winner_100ep
+reference: imgsz1536_100ep
+base:
+  config: configs/model/b0_tuned.yaml
+  data_yaml: /mnt/data8tb/huydq/datasets/bosch/data_tune.yaml
+  epochs: 100
+  batch: 8
+  imgsz: 1536
+  train_min_free_mib: 10500
+runs:
+  - {name: imgsz1536_100ep_s0, group: imgsz1536_100ep, seed: 0}
+  - {name: imgsz1536_100ep_s1, group: imgsz1536_100ep, seed: 1}
+  - {name: imgsz1536_100ep_s2, group: imgsz1536_100ep, seed: 2}

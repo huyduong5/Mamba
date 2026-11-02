@@ -1,0 +1,5 @@
+reportlab==4.4.9
+Pillow==10.2.0
+matplotlib==3.6.3
+pdfplumber==0.11.9
+pypdf==6.14.2

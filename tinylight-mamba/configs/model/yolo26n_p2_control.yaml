@@ -1,0 +1,11 @@
+# Control for offpath_p2 / shallow_lgh: same P2 head and same COCO transfer, no gate.
+# The older A1-P2 run (peak mAP50 0.615) was trained from random init.
+model:
+  name: p2_control
+  gate_module: none
+  base: yolo26n-p2
+  pretrained: yolo26n.pt
+
+train:
+  epochs: 30
+  batch_size: 8
