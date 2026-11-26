@@ -1,0 +1,7 @@
+{
+  "version": "detail_v1",
+  "base": "yolo26n",
+  "backend": "local_only",
+  "hidden": 48,
+  "nwd_lambda": 0
+}

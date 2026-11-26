@@ -321,3 +321,56 @@ All seed0 30ep runs completed with shared validation scores. Tiny AP50 baseline 
 ## 2026-11-02 — PDF report delivered
 
 Created 24-slide Vietnamese report `output/pdf/TinyLight_LUMEN_Report.pdf` styled after repository `Slide (6).pdf`. Reproducible source/assets/frozen JSON/provenance/QA at `reports/tinylight_lumen/`. Snapshot 18:50 +07 includes three Mamba-YOLO-T seeds and LUMEN seed0; seed1 still running. All 24 pages rendered; page size/numbering/fonts/text bounds/numeric checks passed. Actual shared-scorer buckets use original image coordinates (documented explicitly); no model/training changes made. To update after seed1: take a new read-only snapshot and revise frozen report inputs, keeping test/validation separate.
+
+2026-11-02 22:43: user requested running all remaining GPU jobs. Launched all three LUMEN screening seed2 runs on GPU0 (baseline/CNN/Mamba, separate workers/logs), keeping recipe batch2/1536/30ep unchanged. Seed1 workers preserved; CNN1 remains scheduled after baseline1. See experiments/lumen_mamba/docs/RUNS.md. Do not launch duplicate seed2 runs.
+
+## 2026-11-03 15:00 (+07) — screening finished, two-GPU diagnostics
+
+All 9 LUMEN screening trainings and validation scorings completed (three seeds per baseline/CNN/Mamba). Tiny class-aware AP50 mean±sample std (%): baseline 52.48±1.23, CNN 52.33±1.21, Mamba 50.95±1.17. Mamba remains below promotion gate. Historical instructions above about running seed1/seed2 are superseded; do not relaunch them. Mamba-YOLO-T completion seed1/seed2 states also SUCCESS.
+
+User requested continuing on both GPUs. Running validation-only full/no_context/no_adapter inference diagnostics over all three CNN and Mamba seeds. GPU0 worker2924209 Mamba; GPU1 worker2924306 CNN. Server output `experiments/lumen_mamba/results/diagnostics_20261103/`. First full repeat must match stored metrics before each intervention sequence. Next: check worker failures/completion and aggregate paired diagnostic deltas; distinguish inference intervention from retrained ablation. Do not promote to 100ep or add loss based solely on free GPU capacity. Frozen screening snapshot and summary: `reports/lumen_progress_20261103/`.
+
+## 2026-11-03 — diagnostics completed; next plan
+
+All 18 CNN/Mamba full/no_context/no_adapter diagnostics SUCCESS. Last worker finished 15:06:28 +07. No remaining LUMEN diagnostic worker. Two GPUs were subsequently occupied by PAR at status check; do not confuse those processes with LUMEN. Mamba no_context−full tiny mean delta +0.07 pp, signs inconsistent across seeds; no evidence of stable context benefit. Plan saved at `experiments/lumen_mamba/docs/NEXT_PHASE_PLAN_20261103.md`: audit learned alpha/beta, params, checkpoint selection, feature contribution and train-only gradients; classify tiny errors before choosing one new hypothesis. Keep v0 negative result, no automatic100ep/NWD escalation. Snapshot+paired stats in `reports/lumen_progress_20261103/`. No new train launched in this planning turn.
+
+## 2026-11-03 — paper-based improvement plan
+
+Theo yêu cầu tìm paper/Internet, tạo kế hoạch `experiments/lumen_mamba/docs/IMPROVEMENT_RESEARCH_PLAN_20261103.md` (Phase0–7) và `reports/lumen_research_20261103/PAPER_LEDGER.md` (16 nguồn, mức đọc rõ ràng). Đề xuất LUMEN-Detail: audit trước; SAHI resolution baseline; local-only vs F2-detail; chỉ thêm matched CNN/Mamba khi detail qua gate; loss/assignment/aug thử riêng. Folder v1 mới chỉ được đặc tả, chưa tạo model/code train. Không có training mới trong phiên này. Prior-art MHS-VIT/LGHVSS/LocalMamba/HDMamba khiến claim “YOLO+Mamba+gate là mới” không có cơ sở. Xem changelog để biết interface mới được đề xuất.
+
+## 2026-11-04 — LUMEN-Detail trial implementation and launch
+
+Implemented `experiments/lumen_detail_v1/`: matched F3 local-only(hidden48,12945 adapter params) and F2→F3 pixel-unshuffle detail-only(hidden32,12769 params). Native YOLO26 criterion/head, residual beta0.01; original v0 untouched. CPU equivalence/gradient/reload and synthetic trainer integration passed. Server full1536/batch2 AMP pilots passed (1961.56/1990.74MiB peak allocation). Earlier session stopped after pilots, not full training.
+
+User requested continuing. Started seed0 30ep trials on04/11/2026 at13:58:29(+07): GPU0 local worker4111413, GPU1 detail worker4111414. Server root `/mnt/data8tb/huydq/projects/tinylight-mamba/experiments/lumen_detail_v1`; logs/source snapshot `results/launch_20261104`. Workers score validation after completion. No test, no new loss or Mamba in this first controlled pair. Seed1/2 not queued yet; resume explicitly disabled pending E2E schedule verification. Preserve other PAR/PhysMamba workloads.
+
+04/11/2026 14:00:52(+07) startup verification: local/detail are actually training epoch1/30 (~130/~122 of2187 batches), finite displayed loss, child PIDs4111443/4111444, ~2.3GiB reported model GPU memory each. See startup_status.json under reports/lumen_detail_trial_20261104. No accuracy result yet.
+
+## 2026-11-05 — continue LUMEN-Detail remaining seeds
+
+Seed0 both SUCCESS+shared val: local tiny .5076/map50 .61315682, detail tiny .5007/map50 .61107124; below baseline seed0. User requested continuing models. Launched fixed seed1/2 queues00:46(+07): GPU0 worker321479 detail1→local2; GPU1 worker321480 local1→detail2. Same30ep/1536/batch2/native loss. Server `experiments/lumen_detail_v1/results/launch_20261105/`, source archive + launch.json. No Mamba/context/loss additions; no test. Evaluate all three seeds before conclusion; preserve negative results. See detail_v1/docs/RUNS.md and reports/lumen_detail_trial_20261105/snapshot.json.
+
+## 2026-11-05 — detail screening finished; tiled baseline running
+
+All six detail_v1 train+validation runs completed30ep. Tiny class-aware AP50 mean local51.03%, detail51.11%, below baseline52.48%; no architecture promotion. User continued request handled by next planned resolution diagnostic, not duplicate training. `tiled_trial.py`/`tiled_worker.sh` deployed: GPU0 worker436788 baseline seeds0→2, GPU1 worker436789 seed1, launched13:26:57(+07). Full control must reproduce reference then tiled+full (640px tiles/512stride/input1536, class-aware merge.7,maxdet300), validation719 images. Source checkpoint hashes checked; no test. Results `experiments/lumen_detail_v1/results/tiled_20261105/`; aggregate after success. This is custom SAHI-inspired inference, not official library reproduction. Six-run metrics frozen under reports/lumen_detail_trial_20261105/.
+
+
+## 2026-11-05 — Nhánh loss baseline NWD0.1
+
+Khởi chạy isolated `experiments/lumen_loss_v1`: YOLO26n baseline pretrained + smooth AdditiveNWD0.1, 1536/b2/30ep, seeds0/1/2, shared validation scorer; GPU0 seeds0→2 (worker445999), GPU1 seed1 (worker446000). GPU AMP synthetic loss/gradient PASS. Chưa có kết quả và chưa khẳng định cải thiện. Không mở test, không nâng cấp kiến trúc v0/v1 thất bại. Source snapshot và launch metadata lưu trên server `results/launch_20261105/`.
+
+
+### 2026-11-05 21:37 +07 — Kiểm tra tiếp tục
+Seed0/1 NWD đã scored; seed2 đang epoch14/30, worker445999 và train985523 còn hoạt động. Không khởi chạy trùng. 9 run v0 và 6 run Detail đều đã scored. Tiny AP50 NWD seed0/1=52.39/52.38%, thấp hơn baseline cùng seed53.07/53.30%. Chờ seed2 trước kết luận ba seed. Snapshot: reports/lumen_loss_trial_20261105/progress_2137.json.
+
+
+## 2026-11-06 — Hoàn tất screening NWD và tổng hợp 18 run
+NWD seed2 SUCCESS 00:20 +07. Đủ ba seed: tiny52.22±0.29%, mAP50 61.41±0.52%; native52.48±1.23%,62.45±0.43%. NWD giảm0.26pp tiny và1.04pp overall; không mở100ep/lambda sweep. Đã đóng băng snapshot18run, thống kê paired và per-class tại reports/lumen_progress_20261106/{snapshot.json,summary.json,SUMMARY.md}; tái lập bằng aggregate.py. Chưa khởi chạy train mới; bước tiếp theo audit lỗi/assignment trước nhánh mới.
+
+
+## 2026-11-06 — Recipe v2 phase1/2 thực thi
+Tạo experiments/lumen_recipe_v2, PHASE_PLAN.md. Audit4374train/719val: không path/content SHA256 overlap, không lỗi label theo kiểm tra hiện tại; chưa kiểm near duplicate/sequence. Train class instances off511/green4679/red3623/yellow371;5773/9184 đối tượng sqrt(area)<16px. GPU1 worker1730656 chạy diagnostic TRAIN-only32images, YOLO26n native1536/b2/100ep, no augmentation. Đây không phải independent validation, không tính mục tiêu80%, không dùng checkpoint này cho benchmark. GPU0 thiếu VRAM nên không mở job. Snapshot audit tại reports/lumen_recipe_v2_20261106.
+
+
+## 2026-11-07 — Hue-only recipe ablation
+Diagnostic32 TRAIN-only hoàn tất: shared mAP50=98.8851%,mAP50–95=85.5766%; không phải benchmark độc lập. Khởi chạy GPU1 worker2006166: hue0 seeds0→1→2, native YOLO26n pretrained gốc,30ep1536b2, tái sử dụng args baseline từngseed và chỉ thay hsv_h0.015→0 (cộng output/device). Contract đóng băng tại experiments/lumen_recipe_v2/docs/HUE0_CONTRACT.md. GPU0 thiếu VRAM nên không mở job. Shared scorer validation sau từng run; không test, không dùng checkpoint memorize.

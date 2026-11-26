@@ -112,3 +112,28 @@ User explicitly requested completion of missing models on both sol1 GPUs. Overri
 ### Cập nhật 2026-10-31 22:12 (giờ Việt Nam)
 
 Theo yêu cầu chạy ngay khi còn VRAM, đã bỏ điều kiện GPU rảnh hoàn toàn, dùng ngưỡng 11.000 MiB trống như launcher Mamba hiện có, batch 2. Hai worker đã chuyển RUNNING: GPU0 seed1 worker PID454542, train PID455347; GPU1 seed2 worker PID454543, train PID455341. Giữ nguyên các tiến trình PAR. Thông tin WAITING_FOR_GPU trước đó là trạng thái lịch sử.
+
+## 2026-11-03 — Proposed: LUMEN-Detail, chưa triển khai/train
+
+Theo yêu cầu khảo sát Internet và lập kế hoạch cải thiện, bổ sung `experiments/lumen_mamba/docs/IMPROVEMENT_RESEARCH_PLAN_20261103.md` cùng ledger16 nguồn. Ứng viên dự kiến thêm F2→F3 detail residual trong folder mới `experiments/lumen_detail_v1/`, giữ backbone/head pretrained; mở context/loss theo gate. Interface F2/F3/F4 khác v0 F3/F4, cần version riêng và kiểm graph/params. Không thay code hiện hành, metric, promotion threshold hoặc checkpoint. Không tuyên bố novelty/SOTA. Stop rule v0 tiếp tục có hiệu lực; đây là kế hoạch một giả thuyết mới, không tự động escalation100ep.
+
+
+## 2026-11-05 — Nhánh loss baseline NWD0.1
+
+Khởi chạy isolated `experiments/lumen_loss_v1`: YOLO26n baseline pretrained + smooth AdditiveNWD0.1, 1536/b2/30ep, seeds0/1/2, shared validation scorer; GPU0 seeds0→2 (worker445999), GPU1 seed1 (worker446000). GPU AMP synthetic loss/gradient PASS. Chưa có kết quả và chưa khẳng định cải thiện. Không mở test, không nâng cấp kiến trúc v0/v1 thất bại. Source snapshot và launch metadata lưu trên server `results/launch_20261105/`.
+
+
+### 2026-11-05 21:37 +07 — Kiểm tra tiếp tục
+Seed0/1 NWD đã scored; seed2 đang epoch14/30, worker445999 và train985523 còn hoạt động. Không khởi chạy trùng. 9 run v0 và 6 run Detail đều đã scored. Tiny AP50 NWD seed0/1=52.39/52.38%, thấp hơn baseline cùng seed53.07/53.30%. Chờ seed2 trước kết luận ba seed. Snapshot: reports/lumen_loss_trial_20261105/progress_2137.json.
+
+
+## 2026-11-06 — Hoàn tất screening NWD và tổng hợp 18 run
+NWD seed2 SUCCESS 00:20 +07. Đủ ba seed: tiny52.22±0.29%, mAP50 61.41±0.52%; native52.48±1.23%,62.45±0.43%. NWD giảm0.26pp tiny và1.04pp overall; không mở100ep/lambda sweep. Đã đóng băng snapshot18run, thống kê paired và per-class tại reports/lumen_progress_20261106/{snapshot.json,summary.json,SUMMARY.md}; tái lập bằng aggregate.py. Chưa khởi chạy train mới; bước tiếp theo audit lỗi/assignment trước nhánh mới.
+
+
+## 2026-11-06 — Recipe v2 phase1/2 thực thi
+Tạo experiments/lumen_recipe_v2, PHASE_PLAN.md. Audit4374train/719val: không path/content SHA256 overlap, không lỗi label theo kiểm tra hiện tại; chưa kiểm near duplicate/sequence. Train class instances off511/green4679/red3623/yellow371;5773/9184 đối tượng sqrt(area)<16px. GPU1 worker1730656 chạy diagnostic TRAIN-only32images, YOLO26n native1536/b2/100ep, no augmentation. Đây không phải independent validation, không tính mục tiêu80%, không dùng checkpoint này cho benchmark. GPU0 thiếu VRAM nên không mở job. Snapshot audit tại reports/lumen_recipe_v2_20261106.
+
+
+## 2026-11-07 — Hue-only recipe ablation
+Diagnostic32 TRAIN-only hoàn tất: shared mAP50=98.8851%,mAP50–95=85.5766%; không phải benchmark độc lập. Khởi chạy GPU1 worker2006166: hue0 seeds0→1→2, native YOLO26n pretrained gốc,30ep1536b2, tái sử dụng args baseline từngseed và chỉ thay hsv_h0.015→0 (cộng output/device). Contract đóng băng tại experiments/lumen_recipe_v2/docs/HUE0_CONTRACT.md. GPU0 thiếu VRAM nên không mở job. Shared scorer validation sau từng run; không test, không dùng checkpoint memorize.

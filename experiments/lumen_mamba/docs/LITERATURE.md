@@ -25,3 +25,11 @@ LGHVSS và Persistence có PDF local nhưng chưa đọc kỹ toàn văn trong p
 ## Research gap có điều kiện
 
 Đề xuất kiểm chứng: local feature xác định đèn và màu, context coarse giúp nhận dạng cấu trúc xung quanh, reliability gate giảm ảnh hưởng context không phù hợp. Cần tìm tiếp các cụm “context gated traffic light”, “dual path local global Mamba”, “uncertainty gated fusion small object”, “counterfactual context detection” và đối chiếu equations/code trước khi viết claim first/novel. Novelty ứng viên nằm ở cơ chế giao tiếp + kiểm chứng robustness ngữ cảnh cho traffic lights, không ở phép cộng CNN+Mamba.
+
+## Cập nhật 03/11/2026 — khảo sát phục vụ v1
+
+Xem [ledger16 nguồn mới](../../../reports/lumen_research_20261103/PAPER_LEDGER.md) và [kế hoạch cải thiện](IMPROVEMENT_RESEARCH_PLAN_20261103.md). Đã đọc phương pháp/experimental setup MHS-VIT từ PLOS và các phần liên quan của LocalMamba/HDMamba HTML; đọc các bảng ablation LGHVSS từ PDF local. Không claim đã tái lập paper.
+
+Correction cho entry “Learning deep feature fusion for traffic light detection”: nguồn đúng https://www.sciencedirect.com/science/article/pii/S2307187723000676, DOI10.1016/j.jer.2023.100066; journal issue March2024. Link PII cũ trong bảng phía trên không nên dùng cho tiêu đề này.
+
+Đã có prior art Mamba cho đèn tín hiệu và fusion local/global. Novelty của v1 chưa xác định. LUMEN-v0 hoàn tất3 seed nhưng không qua promotion gate; đề xuất detail-first là nhánh mới có điều kiện, không đổi diễn giải kết quả âm tính v0.
